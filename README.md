@@ -1,0 +1,78 @@
+# Catch-22
+
+**An agent that finds bureaucratic deadlocks and the way out.**
+
+Our entry for the Open Agentic Web Challenge (Cognizant, on Devpost). **Deadline: 11 January 2027, 16:00 UTC** (midnight at the start of 12 January in Singapore). We aim to submit on 10 January.
+
+A printable version of the team split is in [Catch-22 Team Split.pdf](Catch-22%20Team%20Split.pdf).
+
+## The problem
+
+You move to a new country. The bank wants proof of address, which comes from a lease. The landlord only gives a lease to someone with a local bank account. Each rule makes sense alone, but together they trap you.
+
+```mermaid
+flowchart LR
+    B[Bank account] -->|needs| P[Proof of address]
+    P -->|comes from| L[Lease]
+    L -->|needs| B
+```
+
+## What we are building
+
+- Each organisation runs a website with its own agent that states what it needs and what it gives.
+- The user tells our agent what they want and which documents they have.
+- With the user's approval, our agent asks the other sites and draws a live map of dependencies.
+- It shows any loop in red, then checks which organisations accept an alternative.
+- It returns an ordered route. Nothing is submitted without the user's approval.
+
+AI handles the conversation and ordinary code handles the logic. The AI never invents a requirement or an exception.
+
+## Demo story
+
+All organisations are fictional. The user starts with only a passport and an offer letter.
+
+| Site | Needs | Gives |
+|---|---|---|
+| Bank | Passport and proof of address. **Exception:** a university enrolment letter replaces proof of address for new students | Bank account |
+| Landlord | Passport and local bank account | Lease (proof of address) |
+| Phone company | Bank account and proof of address | Phone plan, phone bill (proof of address) |
+| University | Passport and offer letter | Enrolment letter |
+
+**Route out:** university letter → bank account → lease → phone plan.
+
+## Who does what
+
+| | Person 1: Agents and sites | Person 2: Engine and integration | Person 3: Design and submission |
+|---|---|---|---|
+| **Workstreams** | Network and spec, four organisation sites | Deadlock engine, connecting it to the agents | Design, story and submission |
+| **Owns** | Starter runtime, public `.json` files, links between sites, consent step, model and key settings, hosting | Requirement format, unlocking, loop detection, exceptions, tests | Live map, red loop, route view, approval screens, description, screenshots, video |
+| **Best for** | Someone comfortable with web setup and prompts | The strongest programmer | Someone good at front-end and storytelling |
+| **Done when** | Our agent gets correct answers from all four sites, and each says "I don't know" outside its facts | Tests pass for loop, no loop and no way out, and the engine runs on real agent replies | A new user understands it unaided, and the entry is submitted and checked in a clean browser |
+
+## Timeline
+
+| Dates | Person 1 | Person 2 | Person 3 |
+|---|---|---|---|
+| **21 to 27 Dec** | Put all four sites live | Get the engine working on test data | Design the screens and build the map with fake data |
+| **28 Dec to 3 Jan** | Finish the consent step, handle sites that fail or give bad replies | Connect the engine to the agents, then to the map | Finish the route and approval screens, test on a new user, draft the description and video script |
+| **4 to 10 Jan** | Run the organisers' validator if released, check the public URL | Fix bugs and test the full demo | Record the video, take screenshots, submit on 10 Jan |
+
+Try a rough end-to-end run around 28 December. Person 2's integration is the biggest risk because it relies on the other two.
+
+## Do together first
+
+- [ ] **Confirm eligibility.** If anyone on the team is under 21 in Singapore, email the organisers before building.
+- [ ] **Ask the organisers** how judges should supply an AI model key when testing.
+- [ ] **Check last week's goals.** The example sites run, and our site talks to one other site.
+- [ ] **Agree the requirement format** (needs, gives, exceptions). All three parts depend on it.
+
+## Submission checklist
+
+- [ ] Site conforms to the [open agentic web spec](https://github.com/cognizant-ai-labs/agentic-web)
+- [ ] Public URL, free to use and test until judging ends
+- [ ] Text description and screenshots, in English
+- [ ] Public YouTube video under two minutes, explained by us (not AI-generated), with no unlicensed music or third-party trademarks
+- [ ] Built during the submission period
+- [ ] If we use Mozilla Otari: account email and a short note on a problem we hit
+
+Agent files are public, so never put secrets, keys or personal data in them.
