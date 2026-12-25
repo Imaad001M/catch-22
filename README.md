@@ -64,7 +64,7 @@ Try a rough end-to-end run around 28 December. Person 2's integration is the big
 - [ ] **Confirm eligibility.** If anyone on the team is under 21 in Singapore, email the organisers before building.
 - [ ] **Ask the organisers** how judges should supply an AI model key when testing.
 - [ ] **Check last week's goals.** The example sites run, and our site talks to one other site.
-- [ ] **Agree the requirement format** (needs, gives, exceptions). All three parts depend on it.
+- [ ] **Agree the requirement format** (needs, gives, exceptions). All three parts depend on it. See the [draft](docs/requirement-format.md).
 
 ## Submission checklist
 

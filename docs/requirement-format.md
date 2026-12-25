@@ -1,0 +1,78 @@
+# Requirement format (draft for team agreement)
+
+Each organisation's site shares one read-only action, `get_requirements`. It takes no
+arguments and returns this JSON. The engine reads it directly, so no AI has to interpret it.
+
+```json
+{
+  "organisation": "bank",
+  "name": "Bank",
+  "services": [
+    {
+      "id": "open_account",
+      "name": "Open a bank account",
+      "needs": ["passport", "proof_of_address"],
+      "gives": ["bank_account"],
+      "exceptions": [
+        {
+          "replaces": "proof_of_address",
+          "accepts": "enrolment_letter",
+          "condition": "New students only"
+        }
+      ]
+    }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `organisation` | The site's id, unique across sites |
+| `services[].id` | Unique within the organisation |
+| `needs` | Every document listed is required. Use `[]` for none |
+| `gives` | Every document the user receives. At least one |
+| `exceptions` | Optional. The site takes `accepts` in place of `replaces`, which must be in `needs` |
+| `condition` | Optional text shown to the user. The engine can't check it, so the user must confirm it |
+
+Rules:
+
+- Ids are lowercase words joined by underscores, such as `proof_of_address`.
+- **A document that counts as another lists both.** A lease is also proof of address, so the
+  landlord gives `["lease", "proof_of_address"]`.
+- Documents are never used up. Showing a passport to the bank doesn't stop you showing it again.
+- Unknown fields are rejected, so a typo such as `exception` fails instead of hiding a way out.
+
+## Shared document ids
+
+`passport`, `offer_letter`, `enrolment_letter`, `bank_account`, `proof_of_address`, `lease`,
+`phone_plan`, `phone_bill`
+
+All sites must use the same ids. The engine reports a document that no site gives as `missing`.
+
+## Using the engine
+
+```js
+import { checkRequirements } from "./engine/requirements.js";
+import { findRoute } from "./engine/deadlock.js";
+
+checkRequirements(reply); // throws an Error that names the bad field
+findRoute(replies, ["passport", "offer_letter"], "phone_plan");
+```
+
+Check each reply before passing it to `findRoute`. If a site fails or its reply is bad, tell
+the user: a route found without that site may be wrong to call impossible.
+
+`findRoute` returns:
+
+| Field | Meaning |
+|---|---|
+| `status` | `already_have`, `clear` (the normal rules work), `way_out` (only exceptions work) or `no_way_out` |
+| `loops` | Loops that block the goal under the normal rules. Each is a list of `{organisation, service, needs}`, where the next entry gives what this one `needs`, and the last leads back to the first |
+| `missing` | Documents that block the goal and that no site gives |
+| `route` | Steps in order: `{organisation, service, uses, gives, exceptions}`. Empty when there is no way out |
+
+`loops` has the shortest loop through each blocked service, not every possible loop. They
+follow the order of the replies. A route has no unneeded steps, though another route could
+be shorter.
+
+`engine/demo-data.js` has the four demo organisations in this format.
