@@ -1,0 +1,20 @@
+{
+  "network": "tidewell_lettings",
+  "agent": "tidewell_lettings_assistant",
+  "name": "Tidewell Lettings",
+  "kind": "landlord",
+  "tagline": "Flats and rooms to rent across the city.",
+  "port": 8082,
+  "color": "#7a3b12",
+  "service": "a lease on a flat or room",
+  "gives": [
+    { "id": "lease", "label": "Signed lease" },
+    { "id": "proof_of_address", "label": "Proof of address (the lease)" }
+  ],
+  "needs": [
+    { "id": "passport", "label": "Passport" },
+    { "id": "bank_account", "label": "Local bank account, for rent payments" }
+  ],
+  "exceptions": [],
+  "not_supported": "listing or showing flats, rent prices, viewings, deposits, signing a lease online"
+}

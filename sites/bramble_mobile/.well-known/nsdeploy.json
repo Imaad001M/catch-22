@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bramble_mobile",
+      "front_man": "bramble_mobile_assistant",
+      "aliases": [
+        "bramble_mobile",
+        "bramble_mobile_assistant"
+      ],
+      "url": "bramble_mobile"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

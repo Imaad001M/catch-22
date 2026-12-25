@@ -1,0 +1,77 @@
+{
+  "brand": "Tidewell Lettings Assistant",
+  "networks": [
+    {
+      "name": "tidewell_lettings",
+      "front_man": "tidewell_lettings_assistant",
+      "hocon": "./tidewell_lettings.network.json",
+      "description": "Ask what Tidewell Lettings needs from you, what it gives you, and what it accepts instead.",
+      "tags": [
+        "agentified-website",
+        "catch-22-demo",
+        "landlord"
+      ],
+      "sample_queries": [
+        "What do I need to get a lease on a flat or room from Tidewell Lettings?",
+        "What documents will I have once Tidewell Lettings is done?",
+        "Does Tidewell Lettings accept any document in place of the ones it asks for?",
+        "Can you tell me about listing or showing flats?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tidewell_lettings",
+    "front_man": "tidewell_lettings_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a3b12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tidewell_lettings",
+        "front_man": "tidewell_lettings_assistant",
+        "aliases": [
+          "tidewell_lettings",
+          "tidewell_lettings_assistant"
+        ],
+        "url": "tidewell_lettings"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_requirements"
+    ]
+  }
+}
