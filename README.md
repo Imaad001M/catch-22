@@ -35,7 +35,7 @@ All organisations are fictional. The user starts with only a passport and an off
 |---|---|---|
 | Bank | Passport and proof of address. **Exception:** a university enrolment letter replaces proof of address for new students | Bank account |
 | Landlord | Passport and local bank account | Lease (proof of address) |
-| Phone company | Bank account and proof of address | Phone plan, phone bill (proof of address) |
+| Phone company | Bank account and proof of address | Phone plan |
 | University | Passport and offer letter | Enrolment letter |
 
 **Route out:** university letter → bank account → lease → phone plan.

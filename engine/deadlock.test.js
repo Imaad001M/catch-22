@@ -15,10 +15,10 @@ function visited(route) {
 test("demo: finds the bank and landlord loop, then the way out", () => {
   const result = findRoute(DEMO_ORGANISATIONS, DEMO_HAVE, DEMO_GOAL);
   assert.equal(result.status, "way_out");
-  assert.deepEqual(result.loops[0], [
+  assert.deepEqual(result.loops, [[
     { organisation: "bank", service: "open_account", needs: "proof_of_address" },
     { organisation: "landlord", service: "sign_lease", needs: "bank_account" },
-  ]);
+  ]]);
   assert.deepEqual(visited(result.route), ["university", "bank", "landlord", "phone_company"]);
   assert.deepEqual(result.route[1], {
     organisation: "bank",
@@ -106,4 +106,40 @@ test("returns no steps when the user already has the goal", () => {
   const result = findRoute(DEMO_ORGANISATIONS, ["phone_plan"], "phone_plan");
   assert.equal(result.status, "already_have");
   assert.deepEqual(result.route, []);
+});
+
+test("demo: asking site by site, the hints lead to the loop and then the way out", () => {
+  const known = [];
+  const ask = (id) => {
+    known.push(DEMO_ORGANISATIONS.find((item) => item.organisation === id));
+    return findRoute(known, DEMO_HAVE, DEMO_GOAL);
+  };
+  assert.deepEqual(findRoute(known, DEMO_HAVE, DEMO_GOAL).lookFor, ["phone_plan"]);
+  assert.deepEqual(ask("phone_company").lookFor, ["bank_account", "proof_of_address"]);
+  assert.deepEqual(ask("bank").lookFor, ["proof_of_address", "enrolment_letter"]);
+  const trapped = ask("landlord");
+  assert.equal(trapped.loops.length, 1);
+  assert.deepEqual(trapped.lookFor, ["enrolment_letter"]);
+  const free = ask("university");
+  assert.equal(free.status, "way_out");
+  assert.deepEqual(free.lookFor, []);
+});
+
+test("hints at what a known giver of an accepted replacement still needs", () => {
+  const organisations = [
+    org("bank", ["form"], ["goal"], [{ replaces: "form", accepts: "letter" }]),
+    org("office", ["form"], ["form"]),
+    org("school", ["offer"], ["letter"]),
+  ];
+  assert.deepEqual(findRoute(organisations, [], "goal").lookFor, ["offer"]);
+});
+
+test("does not hint at a need that an exception already covers", () => {
+  const organisations = [org("bank", ["form", "stamp"], ["goal"], [{ replaces: "form", accepts: "letter" }])];
+  assert.deepEqual(findRoute(organisations, ["letter"], "goal").lookFor, ["stamp"]);
+});
+
+test("gives no hints once there is a route or the user has the goal", () => {
+  assert.deepEqual(findRoute([org("a", [], ["goal"])], [], "goal").lookFor, []);
+  assert.deepEqual(findRoute([], ["goal"], "goal").lookFor, []);
 });

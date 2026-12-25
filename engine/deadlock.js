@@ -59,12 +59,8 @@ function plan(services, have, goal, allowExceptions) {
   return best.steps;
 }
 
-/** Return the loops and missing documents that keep the goal out of reach under the normal rules. */
-function findBlocks(services, have, goal) {
-  const { held } = unlock(services, have, goal, false);
-  const givers = (document) => services.filter((service) => service.gives.includes(document));
-  const blockedNeeds = (service) => service.needs.filter((need) => !held.has(need));
-
+/** Follow a goal back through its givers. Return the services on the way and the documents nobody gives. */
+function traceBack(goal, givers, blockedNeeds) {
   const missing = [];
   const blocked = new Set();
   const documents = new Set([goal]);
@@ -76,6 +72,27 @@ function findBlocks(services, have, goal) {
       for (const need of blockedNeeds(service)) documents.add(need);
     }
   }
+  return { blocked, missing };
+}
+
+/** Return the documents to find a giver for next, counting those that only an exception accepts. */
+function findHints(services, have, goal) {
+  const { held } = unlock(services, have, goal, true);
+  const givers = (document) => services.filter((service) => service.gives.includes(document));
+  const wanted = (service) => service.needs.flatMap((need) => {
+    const accepted = (service.exceptions ?? []).filter((item) => item.replaces === need).map((item) => item.accepts);
+    const options = [need, ...accepted];
+    return options.some((document) => held.has(document)) ? [] : options;
+  });
+  return traceBack(goal, givers, wanted).missing;
+}
+
+/** Return the loops and missing documents that keep the goal out of reach under the normal rules. */
+function findBlocks(services, have, goal) {
+  const { held } = unlock(services, have, goal, false);
+  const givers = (document) => services.filter((service) => service.gives.includes(document));
+  const blockedNeeds = (service) => service.needs.filter((need) => !held.has(need));
+  const { blocked, missing } = traceBack(goal, givers, blockedNeeds);
 
   const loops = [];
   const seen = new Set();
@@ -115,12 +132,17 @@ function shortestLoop(start, blockedNeeds, givers) {
  * Pass replies that checkRequirements has accepted.
  */
 export function findRoute(organisations, have, goal) {
-  if (have.includes(goal)) return { status: "already_have", loops: [], missing: [], route: [] };
+  if (have.includes(goal)) return { status: "already_have", loops: [], missing: [], lookFor: [], route: [] };
   const services = organisations.flatMap(({ organisation, services: offered }) => (
     offered.map((service) => ({ ...service, organisation }))
   ));
   const normal = plan(services, have, goal, false);
-  if (normal) return { status: "clear", loops: [], missing: [], route: normal };
+  if (normal) return { status: "clear", loops: [], missing: [], lookFor: [], route: normal };
   const route = plan(services, have, goal, true);
-  return { status: route ? "way_out" : "no_way_out", ...findBlocks(services, have, goal), route: route ?? [] };
+  return {
+    status: route ? "way_out" : "no_way_out",
+    ...findBlocks(services, have, goal),
+    lookFor: route ? [] : findHints(services, have, goal),
+    route: route ?? [],
+  };
 }

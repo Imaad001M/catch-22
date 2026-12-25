@@ -34,7 +34,7 @@ export const DEMO_ORGANISATIONS = [
       id: "start_plan",
       name: "Start a phone plan",
       needs: ["bank_account", "proof_of_address"],
-      gives: ["phone_plan", "phone_bill", "proof_of_address"],
+      gives: ["phone_plan"],
     }],
   },
   {

@@ -45,7 +45,7 @@ Rules:
 ## Shared document ids
 
 `passport`, `offer_letter`, `enrolment_letter`, `bank_account`, `proof_of_address`, `lease`,
-`phone_plan`, `phone_bill`
+`phone_plan`
 
 All sites must use the same ids. The engine reports a document that no site gives as `missing`.
 
@@ -68,11 +68,27 @@ the user: a route found without that site may be wrong to call impossible.
 |---|---|
 | `status` | `already_have`, `clear` (the normal rules work), `way_out` (only exceptions work) or `no_way_out` |
 | `loops` | Loops that block the goal under the normal rules. Each is a list of `{organisation, service, needs}`, where the next entry gives what this one `needs`, and the last leads back to the first |
-| `missing` | Documents that block the goal and that no site gives |
+| `missing` | Documents that block the goal under the normal rules and that no site gives |
+| `lookFor` | Documents to find a site for next, including ones only an exception accepts. Empty once there is a route |
 | `route` | Steps in order: `{organisation, service, uses, gives, exceptions}`. Empty when there is no way out |
 
 `loops` has the shortest loop through each blocked service, not every possible loop. They
 follow the order of the replies. A route has no unneeded steps, though another route could
 be shorter.
+
+## Asking one site at a time
+
+`findRoute` works on the replies so far, so the agent can discover the sites as it goes:
+
+1. Start with no replies. `lookFor` is the goal itself.
+2. Ask a site that gives a document in `lookFor`, check its reply, and call `findRoute` again.
+3. Stop when `status` is no longer `no_way_out`, or when no unasked site gives anything in `lookFor`.
+
+In the demo this goes phone company, bank, landlord (the loop closes and `lookFor` is
+`enrolment_letter`), then university, which opens the way out.
+
+`lookFor` leaves out documents that a known site already gives, but a second giver, such as
+another landlord, can still open a route. So ask every remaining site before telling the user
+there is no way out, and say it only covers the sites you asked.
 
 `engine/demo-data.js` has the four demo organisations in this format.
