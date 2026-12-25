@@ -4,6 +4,8 @@
 
 Our entry for the Open Agentic Web Challenge (Cognizant, on Devpost). **Deadline: 11 January 2027, 16:00 UTC** (midnight at the start of 12 January in Singapore). We aim to submit on 10 January.
 
+**Follow [gameplan.md](gameplan.md) for what to do and when.** It replaces the timeline below.
+
 A printable version of the team split is in [Catch-22 Team Split.pdf](Catch-22%20Team%20Split.pdf).
 
 ## The problem
