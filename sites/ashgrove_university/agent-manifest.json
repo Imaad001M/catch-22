@@ -1,0 +1,77 @@
+{
+  "brand": "Ashgrove University Assistant",
+  "networks": [
+    {
+      "name": "ashgrove_university",
+      "front_man": "ashgrove_university_assistant",
+      "hocon": "./ashgrove_university.network.json",
+      "description": "Ask what Ashgrove University needs from you, what it gives you, and what it accepts instead.",
+      "tags": [
+        "agentified-website",
+        "catch-22-demo",
+        "university"
+      ],
+      "sample_queries": [
+        "What do I need to get an enrolment letter for students who accepted a place from Ashgrove University?",
+        "What documents will I have once Ashgrove University is done?",
+        "Does Ashgrove University accept any document in place of the ones it asks for?",
+        "Can you tell me about applications and admissions decisions?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ashgrove_university",
+    "front_man": "ashgrove_university_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#5b2a86"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ashgrove_university",
+        "front_man": "ashgrove_university_assistant",
+        "aliases": [
+          "ashgrove_university",
+          "ashgrove_university_assistant"
+        ],
+        "url": "ashgrove_university"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_requirements"
+    ]
+  }
+}
