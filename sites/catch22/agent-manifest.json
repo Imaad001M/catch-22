@@ -76,6 +76,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_situation",
+      "set_situation",
+      "ask_organisation",
       "save_route"
     ]
   }

@@ -1,5 +1,6 @@
 // Registers the Catch-22 site's operations with the agent runtime.
-import { App, DOCUMENTS } from "./js/page.js";
+import { DOCUMENTS } from "./js/documents.js";
+import { App } from "./js/page.js";
 import { ORGANISATIONS } from "./js/organisations.js";
 
 /**
@@ -13,6 +14,8 @@ class SiteActions {
    */
   static registerActions(actions) {
     actions.register(SiteActions.readSituationAction());
+    actions.register(SiteActions.setSituationAction());
+    actions.register(SiteActions.askOrganisationAction());
     actions.register(SiteActions.saveRouteAction());
   }
 
@@ -24,7 +27,7 @@ class SiteActions {
   static readSituationAction() {
     return {
       name: "get_situation",
-      description: "Read the visitor's goal, the documents they already have, the organisations Catch-22 can ask with their page links, and the routes saved so far. Call it first in each turn that needs any of these.",
+      description: "Read the visitor's goal, the documents they already have, the organisations Catch-22 can ask with their page links, what the answers so far show, and the routes saved so far. Call it first in each turn that needs any of these.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: SiteActions.readSituation,
@@ -38,6 +41,72 @@ class SiteActions {
    */
   static readSituation() {
     return App.page.getSituation();
+  }
+
+  /**
+   * Describe changing the visitor's goal and documents.
+   *
+   * :return: The action definition.
+   */
+  static setSituationAction() {
+    return {
+      name: "set_situation",
+      description: "Set the document the visitor wants and every document they already have. Call it only when the visitor asks for a different goal or names their documents. Keeps the organisations' answers and returns what they show for the new situation.",
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["goal", "have"],
+        properties: {
+          goal: { type: "string", enum: Object.keys(DOCUMENTS), description: "The document they want." },
+          have: { type: "array", maxItems: 8, description: "All the documents they have, not only the new ones.", items: { type: "string", enum: Object.keys(DOCUMENTS) } },
+        },
+      },
+      execute: SiteActions.setSituation,
+    };
+  }
+
+  /**
+   * Set the situation through the page's own function.
+   *
+   * :param args: The validated arguments.
+   * :return: What the answers show now.
+   */
+  static setSituation(args) {
+    return App.page.setSituation(args);
+  }
+
+  /**
+   * Describe asking one organisation. It contacts another site, so it is irreversible:
+   * the browser asks the visitor first, and their time does not count against the turn.
+   *
+   * :return: The action definition.
+   */
+  static askOrganisationAction() {
+    return {
+      name: "ask_organisation",
+      description: "Ask one organisation's own site for its exact rules, then work out by code where the rules trap the visitor, the route, and who to ask next. The browser asks the visitor first. Sends nothing about them. Returns the rules and the finding, or ok false with a reason.",
+      effect: "irreversible",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["organisation"],
+        properties: {
+          organisation: { type: "string", enum: ORGANISATIONS.map((org) => org.name), description: "The organisation to ask." },
+        },
+      },
+      execute: SiteActions.askOrganisation,
+    };
+  }
+
+  /**
+   * Ask through the page's own function.
+   *
+   * :param args: The validated, visitor-confirmed arguments.
+   * :return: The rules and what they show.
+   */
+  static askOrganisation(args) {
+    return App.page.askOrganisation(args.organisation);
   }
 
   /**

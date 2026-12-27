@@ -1,0 +1,67 @@
+# How the parts connect
+
+The main site asks each organisation, the engine works out the trap and the route, and the page
+and the assistant show the same result. No AI reads or repeats a rule on the way.
+
+```mermaid
+flowchart LR
+    A[Assistant or Run the example] -->|visitor agrees| I[investigation.js]
+    I -->|get_requirements| S[Organisation's own site]
+    S --> C[checkRequirements] --> E[findRoute and findFixes]
+    E --> P[Snapshot] --> V[Map, page and assistant]
+```
+
+## Person 3: drawing the map
+
+Subscribe to the investigation. The function runs once straight away, then after every change.
+
+```js
+import { App } from "./js/page.js";
+
+const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
+```
+
+| Field of `snapshot` | What it holds |
+|---|---|
+| `goal`, `have` | The wanted document's id, and the ids the visitor has |
+| `organisations` | Every site, with `id`, `name`, `kind`, `page`, `status` and `reason` |
+| `replies` | The checked rules of the sites that answered, in the [requirement format](requirement-format.md) |
+| `result` | What `findRoute` returned: `status`, `loops`, `missing`, `lookFor` and `route` |
+| `fixes` | What `findFixes` returned. Show it once `askNext` is `null` |
+| `askNext` | The id of the site to ask next, or `null` when nobody is left to ask |
+| `unheard` | The ids of sites with no answer that could still change the result |
+| `final` | `true` when `unheard` is empty, so the result can't change |
+
+`status` of an organisation is `not_asked`, `asking`, `answered`, `declined` or `failed`.
+`reason` says why it failed.
+
+- Join `loops`, `route` and `fixes` to `organisations` by `organisation`, which is the `id`.
+- `describe(snapshot)` in `js/describe.js` gives ready sentences. The assistant uses the same ones.
+- `js/documents.js` has a readable name for each document id.
+- `js/results.js` is a plain text version. Restyle it, or replace it and its `Results.mount` line
+  in `site.js`. If you remove an element it fills from `index.html`, remove its line too.
+- Set text with `textContent`. Conditions and names in `replies` are another site's words, so show
+  them as quotes.
+- `App.page.runExample(approve)` runs the demo with no key. `approve(name)` returns a promise of
+  `true` or `false`. While it runs, the assistant can't ask or change the goal. `AssistantMount.approveOrganisation` in `site.js` is the current dialog.
+
+## Person 1: adding or changing a site
+
+- Edit `orgs/<name>.json`, then run `sh scripts/test_all.sh`. A rule that breaks the format stops
+  the build.
+- The main site reads `get_requirements` through each site's `bridge/`. The reply must be exactly
+  the [requirement format](requirement-format.md), with `organisation` equal to the network name.
+  Extra fields are refused.
+- `scripts/make_hub_site.mjs` copies `engine/` into `sites/catch22/engine/`, because each site is
+  hosted on its own. Edit the files in `engine/`, never the copies.
+- When you set each `"origin"` for hosting, nothing else here changes.
+
+## What the assistant can do
+
+| Agent | Job |
+|---|---|
+| `catch22_assistant` | Talks to the visitor. `ask_organisation` asks one site after the visitor agrees, and returns the rules, the finding and who to ask next |
+| `organisation_desk` | Takes any other question about one organisation to that organisation's own agent |
+
+A site gets 15 seconds to answer. If it is down, slow, or sends something we can't use, the page
+says so and carries on. The result is not called final if that site could still change it.

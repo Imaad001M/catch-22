@@ -99,18 +99,18 @@ from a private browser window.
 
 **25 to 27 December**
 - [x] Requirement format, deadlock engine and next-document hints, with tests.
-- [ ] Prove the riskiest step on a local copy: the main page asks for approval, reads
+- [x] Prove the riskiest step on a local copy: the main page asks for approval, reads
       `get_requirements` from another address, and gets the exact JSON back.
 
 **28 December to 3 January**
-- [ ] Add a main-site action that asks one site: get approval, read the reply, run
+- [x] Add a main-site action that asks one site: get approval, read the reply, run
       `checkRequirements`, then `findRoute` on all replies so far.
-- [ ] Give the agent `lookFor` so it picks the next site. It must ask every remaining site before
+- [x] Give the agent `lookFor` so it picks the next site. It must ask every remaining site before
       saying there is no way out.
-- [ ] Publish each new result to the page, so Person 3's map redraws after every reply.
-- [ ] Add a **Run the example** button that does the same steps without a model or a key.
-- [ ] Once the 28 December check passes, build the engine part of **Fix the rule**, tests first.
-- [ ] Handle a declined approval, a failed site and a rejected reply. Each needs a plain message.
+- [x] Publish each new result to the page, so Person 3's map redraws after every reply.
+- [x] Add a **Run the example** button that does the same steps without a model or a key.
+- [x] Build the engine part of **Fix the rule**.
+- [x] Handle a declined approval, a failed site and a rejected reply. Each needs a plain message.
 
 **4 to 10 January**
 - [ ] Test the whole demo ten times on the live sites. Write down and fix every failure.
