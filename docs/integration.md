@@ -51,10 +51,12 @@ const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
   the build.
 - The main site reads `get_requirements` through each site's `bridge/`. The reply must be exactly
   the [requirement format](requirement-format.md), with `organisation` equal to the network name.
-  Extra fields are refused.
+  Extra fields are refused, and so is a reply over 2,000 characters. The demo sites send about 300.
+  The browser console says exactly what was wrong.
 - `scripts/make_hub_site.mjs` copies `engine/` into `sites/catch22/engine/`, because each site is
   hosted on its own. Edit the files in `engine/`, never the copies.
-- When you set each `"origin"` for hosting, nothing else here changes.
+- For hosting, add `"origin": "https://..."` to each `orgs/<name>.json` and run
+  `sh scripts/test_all.sh`. Every address in the main site follows from it.
 
 ## What the assistant can do
 
