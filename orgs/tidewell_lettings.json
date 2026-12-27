@@ -6,6 +6,8 @@
   "tagline": "Flats and rooms to rent across the city.",
   "port": 8082,
   "color": "#7a3b12",
+  "service_id": "sign_lease",
+  "service_name": "Sign a lease",
   "service": "a lease on a flat or room",
   "gives": [
     { "id": "lease", "label": "Signed lease" },

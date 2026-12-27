@@ -6,11 +6,12 @@
   "tagline": "Monthly phone plans with a local number.",
   "port": 8083,
   "color": "#1f6b3a",
+  "service_id": "start_plan",
+  "service_name": "Start a phone plan",
   "service": "a monthly phone plan",
   "gives": [
     { "id": "phone_plan", "label": "Monthly phone plan" },
-    { "id": "phone_bill", "label": "Monthly phone bill" },
-    { "id": "proof_of_address", "label": "Proof of address (the phone bill)" }
+    { "id": "phone_bill", "label": "Monthly phone bill" }
   ],
   "needs": [
     { "id": "bank_account", "label": "Local bank account, for monthly payments" },

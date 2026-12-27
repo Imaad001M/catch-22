@@ -6,6 +6,8 @@
   "tagline": "Admissions and student records.",
   "port": 8084,
   "color": "#5b2a86",
+  "service_id": "enrol",
+  "service_name": "Get an enrolment letter",
   "service": "an enrolment letter for students who accepted a place",
   "gives": [
     { "id": "enrolment_letter", "label": "Enrolment letter" }

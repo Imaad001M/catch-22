@@ -8,16 +8,12 @@ import { REQUIREMENTS } from "./requirements.js";
 export class App {
   static page = {
     /**
-     * Return the published rules and the link to this page.
+     * Return the published rules.
      *
-     * :param pageUrl: The address of this site's home page.
-     * :return: A fresh copy of the rules, with the page's link.
+     * :return: A fresh copy of the rules.
      */
-    getRequirements(pageUrl) {
-      return {
-        ...structuredClone(REQUIREMENTS),
-        page: pageUrl,
-      };
+    getRequirements() {
+      return structuredClone(REQUIREMENTS);
     },
   };
 }
