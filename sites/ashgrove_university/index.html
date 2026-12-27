@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ashgrove University</title>
+  <meta name="description" content="Admissions and student records. A fictional organisation in the Catch-22 demo.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <p class="demo-banner">Ashgrove University is a fictional university made for the Catch-22 demo. It does not provide real services.</p>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Ashgrove University</h1>
+      <p>Admissions and student records.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="needs-heading">
+      <h2 id="needs-heading">What you need to bring</h2>
+      <p>Before we can give you an enrolment letter for students who accepted a place, we need to see:</p>
+      <ul id="needs">
+        <li>Passport</li>
+        <li>Offer letter for a place at Ashgrove University</li>
+      </ul>
+    </section>
+    <section aria-labelledby="gives-heading">
+      <h2 id="gives-heading">What you get</h2>
+      <ul id="gives">
+        <li>Enrolment letter</li>
+      </ul>
+    </section>
+    <section aria-labelledby="exceptions-heading">
+      <h2 id="exceptions-heading">Other documents we accept</h2>
+      <p id="exceptions">We do not accept any other documents in their place.</p>
+    </section>
+    <section aria-labelledby="cannot-heading">
+      <h2 id="cannot-heading">What we can't help with here</h2>
+      <p id="not-supported">Applications and admissions decisions, courses, fees, housing, visas.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Ashgrove University</h2>
+      <p>Ask which documents we need from you, which we give you, and what we accept instead.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <p>Part of <a href="https://github.com/Imaad001M/catch-22">Catch-22</a>, an entry in the Open Agentic Web Challenge.</p>
+  </footer>
+</body>
+</html>

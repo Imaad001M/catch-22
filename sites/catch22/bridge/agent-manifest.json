@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "catch22"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

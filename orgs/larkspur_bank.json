@@ -1,0 +1,26 @@
+{
+  "network": "larkspur_bank",
+  "agent": "larkspur_bank_assistant",
+  "name": "Larkspur Bank",
+  "kind": "bank",
+  "tagline": "Everyday accounts for people who have just arrived.",
+  "port": 8081,
+  "color": "#1d4e89",
+  "service": "a local bank account",
+  "gives": [
+    { "id": "bank_account", "label": "Local bank account" }
+  ],
+  "needs": [
+    { "id": "passport", "label": "Passport" },
+    { "id": "proof_of_address", "label": "Proof of a local address, such as a lease or a utility or phone bill" }
+  ],
+  "exceptions": [
+    {
+      "replaces": "proof_of_address",
+      "with": "enrolment_letter",
+      "who": "New students",
+      "label": "New students may bring a university enrolment letter instead of proof of address."
+    }
+  ],
+  "not_supported": "opening an account online, loans, credit cards, transfers, checking a balance"
+}

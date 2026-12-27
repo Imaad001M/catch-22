@@ -42,6 +42,43 @@ All organisations are fictional. The user starts with only a passport and an off
 
 **Route out:** university letter → bank account → lease → phone plan.
 
+## Running the sites (Person 1's work)
+
+Five static sites, each with its own agent, built with the challenge's
+[agentify-website kit](kit/SKILL.md) (copied into `kit/`, Apache 2.0):
+
+| Site | Folder | Local address | Network |
+|---|---|---|---|
+| Catch-22 (our agent) | `sites/catch22` | http://127.0.0.1:8080 | asks the four below, after a consent card for each |
+| Larkspur Bank | `sites/larkspur_bank` | http://127.0.0.1:8081 | `larkspur_bank` |
+| Tidewell Lettings (landlord) | `sites/tidewell_lettings` | http://127.0.0.1:8082 | `tidewell_lettings` |
+| Bramble Mobile (phone company) | `sites/bramble_mobile` | http://127.0.0.1:8083 | `bramble_mobile` |
+| Ashgrove University | `sites/ashgrove_university` | http://127.0.0.1:8084 | `ashgrove_university` |
+
+You need Node.js 22 or newer. From the repository root:
+
+```shell
+sh scripts/serve_all.sh
+```
+
+Open http://127.0.0.1:8080, scroll to **Ask Catch-22**, open **AI model settings** and add
+your own key (Otari, OpenRouter or another provider). Use a key with a low spending limit:
+on this machine the runtime keeps it in a cookie other local pages can read.
+
+**Changing an organisation's rules:** edit `orgs/<name>.json`, then run
+`sh scripts/test_all.sh`. It rebuilds all five sites and runs their tests. Never edit
+generated files (`sites/<org>/*`, `catch22.hocon`, `*.network.json`) by hand.
+
+**How the rules reach the agent.** Each organisation publishes its rules once, in
+`orgs/<name>.json`. Its page lists them, and its agent can only read them through a
+`get_requirements` lookup that other sites may also use. The agent answers "I don't know"
+for anything else, and ends answers to other sites with the rules as a JSON block in the
+`catch22-requirements/v1` format, for the deadlock engine (Person 2).
+
+**Before hosting:** each site needs its own https address, so Catch-22 shows a consent
+card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run
+`sh scripts/test_all.sh`, then host each `sites/<name>/` folder as a static site.
+
 ## Who does what
 
 | | Person 1: Agents and sites | Person 2: Engine and integration | Person 3: Design and submission |

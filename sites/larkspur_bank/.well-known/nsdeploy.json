@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "larkspur_bank",
+      "front_man": "larkspur_bank_assistant",
+      "aliases": [
+        "larkspur_bank",
+        "larkspur_bank_assistant"
+      ],
+      "url": "larkspur_bank"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

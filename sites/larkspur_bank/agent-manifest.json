@@ -1,0 +1,77 @@
+{
+  "brand": "Larkspur Bank Assistant",
+  "networks": [
+    {
+      "name": "larkspur_bank",
+      "front_man": "larkspur_bank_assistant",
+      "hocon": "./larkspur_bank.network.json",
+      "description": "Ask what Larkspur Bank needs from you, what it gives you, and what it accepts instead.",
+      "tags": [
+        "agentified-website",
+        "catch-22-demo",
+        "bank"
+      ],
+      "sample_queries": [
+        "What do I need to get a local bank account from Larkspur Bank?",
+        "What documents will I have once Larkspur Bank is done?",
+        "Can I use a different document instead of proof of address?",
+        "Can you tell me about opening an account online?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "larkspur_bank",
+    "front_man": "larkspur_bank_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "larkspur_bank",
+        "front_man": "larkspur_bank_assistant",
+        "aliases": [
+          "larkspur_bank",
+          "larkspur_bank_assistant"
+        ],
+        "url": "larkspur_bank"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_requirements"
+    ]
+  }
+}

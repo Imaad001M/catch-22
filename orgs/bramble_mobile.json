@@ -1,0 +1,21 @@
+{
+  "network": "bramble_mobile",
+  "agent": "bramble_mobile_assistant",
+  "name": "Bramble Mobile",
+  "kind": "phone company",
+  "tagline": "Monthly phone plans with a local number.",
+  "port": 8083,
+  "color": "#1f6b3a",
+  "service": "a monthly phone plan",
+  "gives": [
+    { "id": "phone_plan", "label": "Monthly phone plan" },
+    { "id": "phone_bill", "label": "Monthly phone bill" },
+    { "id": "proof_of_address", "label": "Proof of address (the phone bill)" }
+  ],
+  "needs": [
+    { "id": "bank_account", "label": "Local bank account, for monthly payments" },
+    { "id": "proof_of_address", "label": "Proof of a local address, such as a lease" }
+  ],
+  "exceptions": [],
+  "not_supported": "plan prices, handsets, coverage, prepaid SIM cards, signing up online"
+}

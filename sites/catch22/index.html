@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catch-22: find the way out of bureaucratic deadlocks</title>
+  <meta name="description" content="Catch-22 asks each organisation's own assistant what it needs and gives, so you can see where their rules trap you.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Catch-22</h1>
+      <p>To open a bank account you need an address. To get an address you need a bank account. Catch-22 asks each organisation what it needs, so you can see the trap and the way out.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="situation-heading">
+      <h2 id="situation-heading">Your situation</h2>
+      <p>You have just moved to a new city. You want a <strong>phone plan</strong>. You have a <strong>passport</strong> and a <strong>university offer letter</strong>.</p>
+    </section>
+    <section aria-labelledby="orgs-heading">
+      <h2 id="orgs-heading">Organisations Catch-22 can ask</h2>
+      <p>Each one runs its own website and assistant. They are fictional, for this demo. Catch-22 asks one only after you agree.</p>
+      <!-- orgs:start -->
+      <ul id="organisations">
+        <li><a href="http://127.0.0.1:8084/">Ashgrove University</a>, the university</li>
+        <li><a href="http://127.0.0.1:8083/">Bramble Mobile</a>, the phone company</li>
+        <li><a href="http://127.0.0.1:8081/">Larkspur Bank</a>, the bank</li>
+        <li><a href="http://127.0.0.1:8082/">Tidewell Lettings</a>, the landlord</li>
+      </ul>
+      <!-- orgs:end -->
+    </section>
+    <section aria-labelledby="routes-heading">
+      <h2 id="routes-heading">Your saved routes</h2>
+      <p id="no-routes">No routes saved yet. Ask the assistant to save a route once you agree on one.</p>
+      <ol id="saved-routes"></ol>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Catch-22</h2>
+      <p>Say what you want to get. Catch-22 asks the organisations what they need and give, and shows where their rules depend on each other.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before Catch-22 asks an organisation's site, a card shows you the request, and you choose whether to send it. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <p>Catch-22 is an entry in the Open Agentic Web Challenge. <a href="https://github.com/Imaad001M/catch-22">Source code</a>.</p>
+  </footer>
+</body>
+</html>

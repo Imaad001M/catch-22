@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ashgrove_university"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

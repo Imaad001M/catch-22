@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ashgrove_university",
+      "front_man": "ashgrove_university_assistant",
+      "aliases": [
+        "ashgrove_university",
+        "ashgrove_university_assistant"
+      ],
+      "url": "ashgrove_university"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

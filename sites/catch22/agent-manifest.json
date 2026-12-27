@@ -1,0 +1,82 @@
+{
+  "brand": "Catch-22 Assistant",
+  "networks": [
+    {
+      "name": "catch22",
+      "front_man": "catch22_assistant",
+      "hocon": "./catch22.network.json",
+      "description": "Ask each organisation what it needs and gives, and see where their rules trap you.",
+      "tags": [
+        "agentified-website",
+        "catch-22-demo"
+      ],
+      "sample_queries": [
+        "I just moved here with a passport and an offer letter. What does each organisation need from me?",
+        "Ask the bank and the landlord what they need, and tell me if they depend on each other.",
+        "Which organisations give proof of address?",
+        "Can you open the bank account for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8084",
+    "http://127.0.0.1:8083",
+    "http://127.0.0.1:8081",
+    "http://127.0.0.1:8082"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls the four organisation sites in allowed_peers, each only after the visitor agrees on a card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "catch22",
+    "front_man": "catch22_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9b1c1c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "catch22",
+        "front_man": "catch22_assistant",
+        "aliases": [
+          "catch22",
+          "catch22_assistant"
+        ],
+        "url": "catch22"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_situation",
+      "save_route"
+    ]
+  }
+}

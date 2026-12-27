@@ -1,0 +1,19 @@
+{
+  "network": "ashgrove_university",
+  "agent": "ashgrove_university_assistant",
+  "name": "Ashgrove University",
+  "kind": "university",
+  "tagline": "Admissions and student records.",
+  "port": 8084,
+  "color": "#5b2a86",
+  "service": "an enrolment letter for students who accepted a place",
+  "gives": [
+    { "id": "enrolment_letter", "label": "Enrolment letter" }
+  ],
+  "needs": [
+    { "id": "passport", "label": "Passport" },
+    { "id": "offer_letter", "label": "Offer letter for a place at Ashgrove University" }
+  ],
+  "exceptions": [],
+  "not_supported": "applications and admissions decisions, courses, fees, housing, visas"
+}
