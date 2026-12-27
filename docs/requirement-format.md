@@ -45,7 +45,7 @@ Rules:
 ## Shared document ids
 
 `passport`, `offer_letter`, `enrolment_letter`, `bank_account`, `proof_of_address`, `lease`,
-`phone_plan`
+`phone_plan`, `phone_bill`
 
 All sites must use the same ids. The engine reports a document that no site gives as `missing`.
 
@@ -92,3 +92,34 @@ another landlord, can still open a route. So ask every remaining site before tel
 there is no way out, and say it only covers the sites you asked.
 
 `engine/demo-data.js` has the four demo organisations in this format.
+
+## Suggesting a rule change
+
+`findFixes` suggests one rule change that frees everyone who holds the same documents, with no
+special exception. It does not change anything on any site.
+
+```js
+import { findFixes } from "./engine/fixes.js";
+
+findFixes(replies, ["passport", "offer_letter"], "phone_plan");
+```
+
+It returns a list, best first. The normal rules are the services with all exceptions removed.
+
+| Field | Meaning |
+|---|---|
+| `organisation` | The site that would change its rule |
+| `service` | The service id on that site |
+| `replaces` | The needed document to drop |
+| `accepts` | The document to take in its place |
+| `widens` | The condition of an existing exception that already does this swap, so the change is to offer it to everyone. `""` if that exception has no condition. `null` for a new rule |
+
+The list is empty if the user has the goal, the normal rules already work, or no loop blocks
+the goal.
+
+The limits: it tries one swap at a time, so if two separate loops block the goal, it returns an
+empty list. It tries the 500 most promising swaps and returns at most five, so a huge reply can't freeze the
+page.
+
+The engine does not know why a rule exists. A person at the organisation must judge whether the
+new document is safe to accept.

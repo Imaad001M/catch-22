@@ -23,7 +23,8 @@ function checkText(value, path) {
 
 function checkList(value, path, minimum, checkItem) {
   if (!Array.isArray(value) || value.length < minimum) fail(path, `must be a list of at least ${minimum}`);
-  value.forEach((item, index) => checkItem(item, `${path}[${index}]`));
+  // Array.from also visits empty slots, which forEach skips.
+  Array.from(value, (item, index) => checkItem(item, `${path}[${index}]`));
 }
 
 function checkService(service, path) {

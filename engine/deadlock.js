@@ -2,7 +2,7 @@
 // The input and result formats are in docs/requirement-format.md.
 
 /** Use services as soon as their needs are met, until the goal is held or nothing more unlocks. */
-function unlock(services, have, goal, allowExceptions) {
+export function unlock(services, have, goal, allowExceptions) {
   const held = new Set(have);
   const steps = [];
   let waiting = services;

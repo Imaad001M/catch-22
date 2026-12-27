@@ -2,6 +2,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test \"engine/*.test.js\" \"sites/*/tests/*.test.mjs\""
   }
 }
