@@ -12,6 +12,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkRequirements } from "../engine/requirements.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const KIT = join(ROOT, "kit");
@@ -27,23 +28,37 @@ function html(text) {
 }
 
 /**
- * The rules the page and the agent both read, as one JSON-ready object.
+ * The rules the page and the agent both read, in the team's requirement format
+ * (docs/requirement-format.md), so the deadlock engine can read the reply directly.
+ * Throws if the engine's checker rejects them, or if the page has no words for a document.
  *
  * :param org: The organisation's data from orgs/*.json.
  * :return: The requirements object.
  */
 function requirements(org) {
-  return {
-    format: "catch22-requirements/v1",
-    organisation: org.name,
-    kind: org.kind,
-    fictional: true,
-    service: org.service,
-    needs: org.needs,
-    gives: org.gives,
-    exceptions: org.exceptions,
-    not_supported: org.not_supported,
-  };
+  const rules = checkRequirements({ organisation: org.network, name: org.name, services: org.services });
+  for (const service of rules.services) {
+    for (const id of service.needs) {
+      if (!org.labels.needs?.[id]) throw new Error(`orgs/${org.network}.json: labels.needs has no ${id}.`);
+    }
+    for (const id of service.gives) {
+      if (!org.labels.gives?.[id]) throw new Error(`orgs/${org.network}.json: labels.gives has no ${id}.`);
+    }
+    for (const exception of service.exceptions ?? []) {
+      if (!org.labels.accepts?.[exception.accepts]) throw new Error(`orgs/${org.network}.json: labels.accepts has no ${exception.accepts}.`);
+    }
+  }
+  return rules;
+}
+
+/**
+ * Every exception across the organisation's services.
+ *
+ * :param org: The organisation's data.
+ * :return: The exceptions.
+ */
+function allExceptions(org) {
+  return org.services.flatMap((service) => service.exceptions ?? []);
 }
 
 /**
@@ -57,8 +72,9 @@ function sampleQueries(org) {
     `What do I need to get ${org.service} from ${org.name}?`,
     `What documents will I have once ${org.name} is done?`,
   ];
-  if (org.exceptions.length) {
-    queries.push(`Can I use a different document instead of ${org.exceptions[0].replaces.replace(/_/g, " ")}?`);
+  const exceptions = allExceptions(org);
+  if (exceptions.length) {
+    queries.push(`Can I use a different document instead of ${exceptions[0].replaces.replace(/_/g, " ")}?`);
   } else {
     queries.push(`Does ${org.name} accept any document in place of the ones it asks for?`);
   }
@@ -123,7 +139,7 @@ ${queries}
 You are the assistant on the {site_name} website. You tell visitors, and other sites' assistants, which documents {site_name} needs before it gives ${org.service}, which documents it gives, and which documents it accepts instead, and for whom.
 {grounding_rules}
 How to work:
-- Answer only with documents in the requirements read. Name every needed document, every document given and every exception with who it is for. Never add a document, a fee or a waiting time.
+- Answer only with documents in the requirements read. Name every needed document, every document given and every exception with its condition. Write document ids such as proof_of_address as plain words. Never add a document, a fee or a waiting time.
 - When another site's assistant asks, end your answer with the requirements read's result as one JSON code block, unchanged, so its code can read it.
 {cruse_rules}
 """,
@@ -179,7 +195,7 @@ function manifest(org) {
  * :return: The description.
  */
 function readDescription(org) {
-  return `Read ${org.name}'s published rules: the documents it needs before it gives ${org.service}, the documents it gives, the documents it accepts instead and for whom, what it cannot help with, and the link to its page. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.`;
+  return `Read ${org.name}'s published rules: for each service, the documents it needs, the documents it gives, and the documents it accepts instead and on what condition. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.`;
 }
 
 /**
@@ -206,16 +222,13 @@ import { REQUIREMENTS } from "./requirements.js";
 export class App {
   static page = {
     /**
-     * Return the published rules and the link to this page.
+     * Return the published rules, exactly in the team's requirement format, so the
+     * deadlock engine can check and read them without changes.
      *
-     * :param pageUrl: The address of this site's home page.
-     * :return: A fresh copy of the rules, with the page's link.
+     * :return: A fresh copy of the rules.
      */
-    getRequirements(pageUrl) {
-      return {
-        ...structuredClone(REQUIREMENTS),
-        page: pageUrl,
-      };
+    getRequirements() {
+      return structuredClone(REQUIREMENTS);
     },
   };
 }
@@ -256,12 +269,12 @@ class SiteActions {
   }
 
   /**
-   * Return the rules, with this page's link.
+   * Return the rules.
    *
    * :return: The rules as plain JSON data.
    */
   static readRequirements() {
-    return App.page.getRequirements(new URL("./", import.meta.url).href);
+    return App.page.getRequirements();
   }
 }
 
@@ -312,12 +325,12 @@ class BridgeActions {
   }
 
   /**
-   * Return the rules, with the link to this site's page.
+   * Return the rules.
    *
    * :return: The rules as plain JSON data.
    */
   static readRequirements() {
-    return App.page.getRequirements(new URL("../", import.meta.url).href);
+    return App.page.getRequirements();
   }
 }
 
@@ -362,9 +375,13 @@ function siteJs(org) {
  * :return: The HTML.
  */
 function indexHtml(org, rules) {
-  const list = (items) => items.map((item) => `        <li>${html(item.label)}</li>`).join("\n");
-  const exceptions = rules.exceptions.length
-    ? `<ul id="exceptions">\n${rules.exceptions.map((item) => `        <li><strong>${html(item.who)}:</strong> ${html(item.label)}</li>`).join("\n")}\n      </ul>`
+  const list = (ids, labels) => ids.map((id) => `        <li data-document="${html(id)}">${html(labels[id])}</li>`).join("\n");
+  const unique = (ids) => [...new Set(ids)];
+  const needs = unique(rules.services.flatMap((service) => service.needs));
+  const gives = unique(rules.services.flatMap((service) => service.gives));
+  const exceptionList = allExceptions(org);
+  const exceptions = exceptionList.length
+    ? `<ul id="exceptions">\n${exceptionList.map((item) => `        <li data-document="${html(item.accepts)}"><strong>${html(item.condition ?? "Anyone")}:</strong> ${html(org.labels.accepts[item.accepts])} instead of ${html(org.labels.needs[item.replaces].charAt(0).toLowerCase() + org.labels.needs[item.replaces].slice(1))}.</li>`).join("\n")}\n      </ul>`
     : `<p id="exceptions">We do not accept any other documents in their place.</p>`;
   return `<!doctype html>
 <html lang="en">
@@ -390,13 +407,13 @@ function indexHtml(org, rules) {
       <h2 id="needs-heading">What you need to bring</h2>
       <p>Before we can give you ${html(org.service)}, we need to see:</p>
       <ul id="needs">
-${list(rules.needs)}
+${list(needs, org.labels.needs)}
       </ul>
     </section>
     <section aria-labelledby="gives-heading">
       <h2 id="gives-heading">What you get</h2>
       <ul id="gives">
-${list(rules.gives)}
+${list(gives, org.labels.gives)}
       </ul>
     </section>
     <section aria-labelledby="exceptions-heading">

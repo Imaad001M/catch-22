@@ -28,7 +28,7 @@ class BridgeActions {
   static readRequirementsAction() {
     return {
       name: "get_requirements",
-      description: "Read Bramble Mobile's published rules: the documents it needs before it gives a monthly phone plan, the documents it gives, the documents it accepts instead and for whom, what it cannot help with, and the link to its page. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.",
+      description: "Read Bramble Mobile's published rules: for each service, the documents it needs, the documents it gives, and the documents it accepts instead and on what condition. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
@@ -42,12 +42,12 @@ class BridgeActions {
   }
 
   /**
-   * Return the rules, with the link to this site's page.
+   * Return the rules.
    *
    * :return: The rules as plain JSON data.
    */
   static readRequirements() {
-    return App.page.getRequirements(new URL("../", import.meta.url).href);
+    return App.page.getRequirements();
   }
 }
 

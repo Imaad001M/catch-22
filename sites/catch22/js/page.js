@@ -13,7 +13,6 @@ export const DOCUMENTS = Object.freeze({
   proof_of_address: "Proof of address",
   lease: "Lease",
   phone_plan: "Phone plan",
-  phone_bill: "Phone bill",
 });
 
 /**

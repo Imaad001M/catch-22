@@ -73,7 +73,9 @@ generated files (`sites/<org>/*`, `catch22.hocon`, `*.network.json`) by hand.
 `orgs/<name>.json`. Its page lists them, and its agent can only read them through a
 `get_requirements` lookup that other sites may also use. The agent answers "I don't know"
 for anything else, and ends answers to other sites with the rules as a JSON block in the
-`catch22-requirements/v1` format, for the deadlock engine (Person 2).
+team's requirement format ([docs/requirement-format.md](docs/requirement-format.md)), so the
+deadlock engine can pass it straight to `checkRequirements`. The site generator runs that
+same check, so a site whose rules the engine would reject is never built.
 
 **Before hosting:** each site needs its own https address, so Catch-22 shows a consent
 card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run
