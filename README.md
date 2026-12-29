@@ -77,6 +77,11 @@ team's requirement format ([docs/requirement-format.md](docs/requirement-format.
 deadlock engine can pass it straight to `checkRequirements`. The site generator runs that
 same check, so a site whose rules the engine would reject is never built.
 
+**Design.** All five sites share one design, *Wayfinding*: Catch-22 is drawn as a transit
+map out of a paperwork maze, each organisation is a station in its own line colour, and
+every document is a stop. It lives in `design/wayfinding.css`, which the build scripts copy
+into each site as `base.css`. Change it there, then run `sh scripts/test_all.sh`.
+
 **Before hosting:** each site needs its own https address, so Catch-22 shows a consent
 card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run
 `sh scripts/test_all.sh`, then host each `sites/<name>/` folder as a static site.

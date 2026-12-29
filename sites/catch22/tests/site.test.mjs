@@ -845,7 +845,7 @@ class AgentifiedSiteTest {
     const after = await AgentifiedSiteTest.readState(registry);
     assert.equal(after.saved_routes.length, before.saved_routes.length + 1);
     assert.equal(document.getElementById("no-routes").hidden, true);
-    assert.equal(document.getElementById("saved-routes").children.at(-1).textContent, "University enrolment letter from Ashgrove University, then Local bank account from Larkspur Bank");
+    assert.match(document.getElementById("saved-routes").children.at(-1).getAttribute("aria-label"), /^Route \d+: University enrolment letter from Ashgrove University, then Local bank account from Larkspur Bank$/);
   }
 
   /**

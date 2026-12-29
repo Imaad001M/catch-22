@@ -107,8 +107,24 @@ class Planner {
       return;
     }
     const items = this.routes.map((route) => {
+      // Each route is drawn as a line of stops. The label reads the whole route aloud.
       const item = document.createElement("li");
-      item.textContent = route.steps.map((step) => `${step.label} from ${step.organisation}`).join(", then ");
+      item.setAttribute("aria-label", `Route ${route.route_number}: ${route.steps.map((step) => `${step.label} from ${step.organisation}`).join(", then ")}`);
+      const number = document.createElement("p");
+      number.className = "route-number";
+      number.textContent = `Route ${route.route_number}`;
+      const steps = document.createElement("ol");
+      steps.className = "route-steps";
+      steps.setAttribute("aria-hidden", "true");
+      steps.append(...route.steps.map((step) => {
+        const stop = document.createElement("li");
+        stop.className = "stop";
+        const from = document.createElement("small");
+        from.textContent = `from ${step.organisation}`;
+        stop.append(step.label, from);
+        return stop;
+      }));
+      item.append(number, steps);
       return item;
     });
     list.replaceChildren(...items);
