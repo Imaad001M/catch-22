@@ -343,7 +343,7 @@ export const registerActions = BridgeActions.registerActions;
   out.set("links.json", `${JSON.stringify({ version: 1, networks: { [org.network]: {} } }, null, 2)}\n`);
   out.set("index.html", indexHtml(org, rules));
   out.set("styles.css", stylesCss(org));
-  out.set("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${org.color}"/><text x="16" y="22" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">${html(org.name[0])}</text></svg>\n`);
+  out.set("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="${org.color}"/><text x="16" y="21.5" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#fff" text-anchor="middle">${html(org.name[0])}</text></svg>\n`);
   out.set("README.md", readme(org));
   out.set("tests/site.test.mjs", testFile(org));
   return out;
@@ -368,21 +368,28 @@ function siteJs(org) {
 }
 
 /**
- * The organisation's page.
+ * The organisation's page: a station on the Catch-22 map. The route strip in the hero
+ * is the page's one moment: what you bring, the station, and what you get.
  *
  * :param org: The organisation's data.
  * :param rules: The requirements object.
  * :return: The HTML.
  */
 function indexHtml(org, rules) {
-  const list = (ids, labels) => ids.map((id) => `        <li data-document="${html(id)}">${html(labels[id])}</li>`).join("\n");
   const unique = (ids) => [...new Set(ids)];
+  const lower = (text) => text.charAt(0).toLowerCase() + text.slice(1);
+  const stops = (ids, labels) => ids.map((id) => `            <li class="stop" data-document="${html(id)}">${html(labels[id])}</li>`).join("\n");
   const needs = unique(rules.services.flatMap((service) => service.needs));
   const gives = unique(rules.services.flatMap((service) => service.gives));
   const exceptionList = allExceptions(org);
   const exceptions = exceptionList.length
-    ? `<ul id="exceptions">\n${exceptionList.map((item) => `        <li data-document="${html(item.accepts)}"><strong>${html(item.condition ?? "Anyone")}:</strong> ${html(org.labels.accepts[item.accepts])} instead of ${html(org.labels.needs[item.replaces].charAt(0).toLowerCase() + org.labels.needs[item.replaces].slice(1))}.</li>`).join("\n")}\n      </ul>`
-    : `<p id="exceptions">We do not accept any other documents in their place.</p>`;
+    ? `<ul id="exceptions" class="stops branch">\n${exceptionList.map((item) => `            <li class="stop" data-document="${html(item.accepts)}">${html(org.labels.accepts[item.accepts])}<span class="branch-note">instead of ${html(lower(org.labels.needs[item.replaces]))}. ${html(item.condition ?? "Anyone")}</span></li>`).join("\n")}\n          </ul>`
+    : `<p id="exceptions" class="no-branch">We do not accept any other documents in their place</p>`;
+  const exceptionsLeg = (extra) => `        <section class="leg${extra}" aria-labelledby="exceptions-heading">
+          <h2 id="exceptions-heading" class="leg-label">Other documents we accept</h2>
+          ${exceptions}
+        </section>`;
+  const services = rules.services.map((service) => html(service.name)).join(", ");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -395,40 +402,70 @@ function indexHtml(org, rules) {
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <p class="demo-banner">${html(org.name)} is a fictional ${html(org.kind)} made for the Catch-22 demo. It does not provide real services.</p>
-  <header class="site-header">
+  <p class="demo-banner">${html(org.name)} is a fictional ${html(org.kind)} made for the Catch-22 demo. It does not provide real services</p>
+  <header class="nav">
     <div class="wrap">
-      <h1>${html(org.name)}</h1>
-      <p>${html(org.tagline)}</p>
+      <a class="brand" href="./"><span class="roundel" aria-hidden="true">${html(org.name[0])}</span>${html(org.name)}</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#route">What to bring</a>
+        <a href="#cannot">What we can't help with</a>
+      </nav>
+      <a class="button button-primary button-small" href="#assistant">Ask ${html(org.name)}</a>
     </div>
   </header>
-  <main class="wrap">
-    <section aria-labelledby="needs-heading">
-      <h2 id="needs-heading">What you need to bring</h2>
-      <p>Before we can give you ${html(org.service)}, we need to see:</p>
-      <ul id="needs">
-${list(needs, org.labels.needs)}
-      </ul>
-    </section>
-    <section aria-labelledby="gives-heading">
-      <h2 id="gives-heading">What you get</h2>
-      <ul id="gives">
-${list(gives, org.labels.gives)}
-      </ul>
-    </section>
-    <section aria-labelledby="exceptions-heading">
-      <h2 id="exceptions-heading">Other documents we accept</h2>
-      ${exceptions}
-    </section>
-    <section aria-labelledby="cannot-heading">
-      <h2 id="cannot-heading">What we can't help with here</h2>
-      <p id="not-supported">${html(org.not_supported.charAt(0).toUpperCase() + org.not_supported.slice(1))}.</p>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="meta">Fictional ${html(org.kind)} · ${services}</p>
+        <h1>${html(org.tagline.replace(/\.$/, ""))}</h1>
+        <p class="lead">Bring the documents on the route, and ${html(org.name)} gives you ${html(org.service)}.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#assistant">Ask ${html(org.name)}</a>
+          <a class="button button-secondary" href="#cannot">What we can't help with</a>
+        </div>
+      </div>
+      <div id="route" class="route card" aria-label="What ${html(org.name)} needs and gives">
+       <div class="route-line">
+        <section class="leg" aria-labelledby="needs-heading">
+          <h2 id="needs-heading" class="leg-label">What you need to bring</h2>
+          <ul id="needs" class="stops">
+${stops(needs, org.labels.needs)}
+          </ul>
+        </section>
+${exceptionList.length ? exceptionsLeg(" leg-branch") : ""}
+        <div class="station">
+          <span class="roundel roundel-large" aria-hidden="true">${html(org.name[0])}</span>
+          <div>
+            <p class="station-name">${html(org.name)}</p>
+            <p class="meta">${services}</p>
+          </div>
+        </div>
+        <section class="leg" aria-labelledby="gives-heading">
+          <h2 id="gives-heading" class="leg-label">What you get</h2>
+          <ul id="gives" class="stops">
+${stops(gives, org.labels.gives)}
+          </ul>
+        </section>
+       </div>
+${exceptionList.length ? "" : exceptionsLeg(" leg-none")}
+      </div>
     </section>
 
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask ${html(org.name)}</h2>
-      <p>Ask which documents we need from you, which we give you, and what we accept instead.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <section id="cannot" class="section wrap" aria-labelledby="cannot-heading">
+      <div class="cannot card">
+        <h2 id="cannot-heading">What we can't help with here</h2>
+        <p id="not-supported">${html(org.not_supported.charAt(0).toUpperCase() + org.not_supported.slice(1))}</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section wrap" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <div>
+          <h2 id="assistant-heading">Ask ${html(org.name)}</h2>
+          <p>Ask which documents we need from you, which we give you, and what we accept instead.</p>
+        </div>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      </div>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -440,8 +477,11 @@ ${list(gives, org.labels.gives)}
       </div>
     </section>
   </main>
-  <footer class="wrap site-footer">
-    <p>Part of <a href="https://github.com/Imaad001M/catch-22">Catch-22</a>, an entry in the Open Agentic Web Challenge.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A stop on the <a href="https://github.com/Imaad001M/catch-22">Catch-22</a> map, an entry in the Open Agentic Web Challenge</p>
+      <p>Fictional, for the demo</p>
+    </div>
   </footer>
 </body>
 </html>
@@ -449,35 +489,79 @@ ${list(gives, org.labels.gives)}
 }
 
 /**
- * The site's stylesheet, with the kit's assistant styles in the site's color.
+ * The kit's assistant styles without their colour block: base.css sets those colours
+ * from the site's line colour, and the kit's block would override them.
+ *
+ * :return: The CSS.
+ */
+export function kitAssistantCss() {
+  const css = readFileSync(join(KIT, "templates", "assistant.css"), "utf8");
+  const stripped = css.replace(/#agent-app \{\n  --ns-font[\s\S]*?\n\}\n/, "");
+  if (stripped === css) throw new Error("The kit's assistant.css changed: its colour block was not found.");
+  return stripped;
+}
+
+/**
+ * The site's stylesheet: the shared design, the kit's assistant fixes, and this page's layout.
  *
  * :param org: The organisation's data.
  * :return: The CSS.
  */
 function stylesCss(org) {
-  const assistant = readFileSync(join(KIT, "templates", "assistant.css"), "utf8")
-    .replace("--ns-primary: #2563eb;", `--ns-primary: ${org.color};`)
-    .replace("--ns-accent: #2563eb;", `--ns-accent: ${org.color};`);
-  return `/* ${org.name}. Generated by scripts/make_org_sites.mjs. */
-:root { --brand: ${org.color}; }
-* { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.55 system-ui, sans-serif; color: #1f2328; background: #f7f7f5; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-.demo-banner { margin: 0; padding: 8px 20px; background: #fff4d6; color: #5c4400; font-size: 14px; text-align: center; }
-.site-header { background: var(--brand); color: #fff; padding: 40px 0 32px; }
-.site-header h1 { margin: 0 0 6px; font-size: 2.2rem; }
-.site-header p { margin: 0; opacity: 0.92; }
-main section { background: #fff; border: 1px solid #e3e3df; border-radius: 12px; padding: 20px 24px; margin-top: 20px; }
-main h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--brand); }
-main ul { margin: 0; padding-left: 22px; }
-main li { margin: 4px 0; }
-main p { margin: 0 0 8px; }
-main section.assistant { margin-top: 32px; }
-.assistant-note { font-size: 14px; color: #59636e; }
-.site-footer { padding: 32px 20px 48px; font-size: 14px; color: #59636e; }
-a { color: var(--brand); }
+  return `/* ${org.name}. Generated by scripts/make_org_sites.mjs. The shared design is in base.css
+   (from design/wayfinding.css); this file sets the line colour and the page's layout. */
+@import url("base.css");
 
-${assistant}`;
+:root { --line: ${org.color}; }
+
+/* Hero: the text and the route strip side by side. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-top: 80px; }
+.hero-text .meta { margin-bottom: 16px; }
+.hero h1 { font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; max-width: 14ch; }
+.lead { margin-top: 20px; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+/* The route strip: one line in the site's colour, documents as stops, the site as the station. */
+.route { padding: 32px; display: grid; gap: 24px; }
+.route-line { position: relative; display: grid; gap: 24px; }
+.route-line::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 30px;
+  bottom: 8px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.leg { position: relative; }
+.leg-label { font: 400 12px/16px var(--mono); color: var(--text-3); margin: 0 0 8px 28px; }
+.leg .stops { display: grid; gap: 10px; }
+.leg .stop { font-size: 16px; line-height: 22px; }
+.leg .stop::before { top: 4px; }
+.no-branch { margin-left: 28px; font-size: 14px; color: var(--text-3); }
+.leg-none { border-top: 1px solid var(--hair); padding-top: 20px; }
+.branch .stop::before { border-color: var(--text-3); }
+.branch .stop { color: var(--text); }
+.branch-note { display: block; font-size: 14px; color: var(--text-2); }
+.station { display: flex; align-items: center; gap: 16px; padding: 4px 0; margin-left: -13px; position: relative; }
+.roundel-large { width: 40px; height: 40px; font-size: 18px; box-shadow: 0 0 0 4px var(--card); }
+.station-name { font-size: 18px; font-weight: 500; }
+
+.cannot { padding: 24px 28px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+.cannot h2 { font-size: 16px; }
+.cannot p { color: var(--text-2); }
+
+body > dialog h2 { font-family: var(--font); font-weight: 500; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
+  .hero h1 { font-size: 36px; }
+  .route { padding: 24px; }
+  .cannot { grid-template-columns: 1fr; gap: 8px; }
+}
+
+${kitAssistantCss()}`;
 }
 
 /**
@@ -531,6 +615,7 @@ function makeSite(org) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
   cpSync(join(KIT, "runtime"), join(out, "runtime"), { recursive: true });
+  cpSync(join(ROOT, "design", "wayfinding.css"), join(out, "base.css"));
   mkdirSync(join(out, "tests"));
   for (const helper of ["scripted_model.mjs", "stub_document.mjs", "stub_element.mjs", "stub_option.mjs", "stub_dialog.mjs"]) {
     cpSync(join(KIT, "templates", "tests", helper), join(out, "tests", helper));

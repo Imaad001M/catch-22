@@ -10,43 +10,76 @@
   <script type="module" src="site.js"></script>
 </head>
 <body>
-  <p class="demo-banner">Larkspur Bank is a fictional bank made for the Catch-22 demo. It does not provide real services.</p>
-  <header class="site-header">
+  <p class="demo-banner">Larkspur Bank is a fictional bank made for the Catch-22 demo. It does not provide real services</p>
+  <header class="nav">
     <div class="wrap">
-      <h1>Larkspur Bank</h1>
-      <p>Everyday accounts for people who have just arrived.</p>
+      <a class="brand" href="./"><span class="roundel" aria-hidden="true">L</span>Larkspur Bank</a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#route">What to bring</a>
+        <a href="#cannot">What we can't help with</a>
+      </nav>
+      <a class="button button-primary button-small" href="#assistant">Ask Larkspur Bank</a>
     </div>
   </header>
-  <main class="wrap">
-    <section aria-labelledby="needs-heading">
-      <h2 id="needs-heading">What you need to bring</h2>
-      <p>Before we can give you a local bank account, we need to see:</p>
-      <ul id="needs">
-        <li data-document="passport">Passport</li>
-        <li data-document="proof_of_address">Proof of a local address, such as a lease or a utility or phone bill</li>
-      </ul>
-    </section>
-    <section aria-labelledby="gives-heading">
-      <h2 id="gives-heading">What you get</h2>
-      <ul id="gives">
-        <li data-document="bank_account">Local bank account</li>
-      </ul>
-    </section>
-    <section aria-labelledby="exceptions-heading">
-      <h2 id="exceptions-heading">Other documents we accept</h2>
-      <ul id="exceptions">
-        <li data-document="enrolment_letter"><strong>New students only:</strong> University enrolment letter instead of proof of a local address, such as a lease or a utility or phone bill.</li>
-      </ul>
-    </section>
-    <section aria-labelledby="cannot-heading">
-      <h2 id="cannot-heading">What we can't help with here</h2>
-      <p id="not-supported">Opening an account online, loans, credit cards, transfers, checking a balance.</p>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="meta">Fictional bank · Open a bank account</p>
+        <h1>Everyday accounts for people who have just arrived</h1>
+        <p class="lead">Bring the documents on the route, and Larkspur Bank gives you a local bank account.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#assistant">Ask Larkspur Bank</a>
+          <a class="button button-secondary" href="#cannot">What we can't help with</a>
+        </div>
+      </div>
+      <div id="route" class="route card" aria-label="What Larkspur Bank needs and gives">
+       <div class="route-line">
+        <section class="leg" aria-labelledby="needs-heading">
+          <h2 id="needs-heading" class="leg-label">What you need to bring</h2>
+          <ul id="needs" class="stops">
+            <li class="stop" data-document="passport">Passport</li>
+            <li class="stop" data-document="proof_of_address">Proof of a local address, such as a lease or a utility or phone bill</li>
+          </ul>
+        </section>
+        <section class="leg leg-branch" aria-labelledby="exceptions-heading">
+          <h2 id="exceptions-heading" class="leg-label">Other documents we accept</h2>
+          <ul id="exceptions" class="stops branch">
+            <li class="stop" data-document="enrolment_letter">University enrolment letter<span class="branch-note">instead of proof of a local address, such as a lease or a utility or phone bill. New students only</span></li>
+          </ul>
+        </section>
+        <div class="station">
+          <span class="roundel roundel-large" aria-hidden="true">L</span>
+          <div>
+            <p class="station-name">Larkspur Bank</p>
+            <p class="meta">Open a bank account</p>
+          </div>
+        </div>
+        <section class="leg" aria-labelledby="gives-heading">
+          <h2 id="gives-heading" class="leg-label">What you get</h2>
+          <ul id="gives" class="stops">
+            <li class="stop" data-document="bank_account">Local bank account</li>
+          </ul>
+        </section>
+       </div>
+
+      </div>
     </section>
 
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask Larkspur Bank</h2>
-      <p>Ask which documents we need from you, which we give you, and what we accept instead.</p>
-      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <section id="cannot" class="section wrap" aria-labelledby="cannot-heading">
+      <div class="cannot card">
+        <h2 id="cannot-heading">What we can't help with here</h2>
+        <p id="not-supported">Opening an account online, loans, credit cards, transfers, checking a balance</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section wrap" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <div>
+          <h2 id="assistant-heading">Ask Larkspur Bank</h2>
+          <p>Ask which documents we need from you, which we give you, and what we accept instead.</p>
+        </div>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      </div>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">
         <div data-ns-slot="header"></div>
@@ -58,8 +91,11 @@
       </div>
     </section>
   </main>
-  <footer class="wrap site-footer">
-    <p>Part of <a href="https://github.com/Imaad001M/catch-22">Catch-22</a>, an entry in the Open Agentic Web Challenge.</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>A stop on the <a href="https://github.com/Imaad001M/catch-22">Catch-22</a> map, an entry in the Open Agentic Web Challenge</p>
+      <p>Fictional, for the demo</p>
+    </div>
   </footer>
 </body>
 </html>
