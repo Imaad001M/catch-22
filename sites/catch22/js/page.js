@@ -1,19 +1,20 @@
-// The Catch-22 page object: the visitor's situation and the routes they saved.
+// The Catch-22 page object: the visitor's situation, the investigation and the routes they saved.
 // The page's own markup and the assistant both go through App.page, so they share rules.
+import { describe } from "./describe.js";
+import { DOCUMENTS } from "./documents.js";
+import { Investigation } from "./investigation.js";
 import { ORGANISATIONS } from "./organisations.js";
+import { readRules } from "./read-rules.js";
 
 /**
- * Readable names for the document ids the organisation sites use.
+ * The demo story: a new arrival with a passport and an offer letter who wants a phone plan.
  */
-export const DOCUMENTS = Object.freeze({
-  passport: "Passport",
-  offer_letter: "University offer letter",
-  enrolment_letter: "University enrolment letter",
-  bank_account: "Local bank account",
-  proof_of_address: "Proof of address",
-  lease: "Lease",
-  phone_plan: "Phone plan",
-});
+const EXAMPLE = Object.freeze({ goal: "phone_plan", have: Object.freeze(["passport", "offer_letter"]) });
+
+/**
+ * Why the assistant must wait while the visitor runs the example.
+ */
+export const EXAMPLE_RUNNING = "The visitor is running the example. Try again when it has finished.";
 
 /**
  * The most steps a saved route may have.
@@ -21,31 +22,132 @@ export const DOCUMENTS = Object.freeze({
 const MAX_STEPS = 8;
 
 /**
- * Keeps the visitor's situation and saved routes, and shows the routes on the page.
+ * Keeps the investigation and the saved routes, and shows the routes on the page.
  */
 class Planner {
   /**
-   * Start with the demo story: a new arrival with a passport and an offer letter who
-   * wants a phone plan.
+   * Start with the demo story.
+   *
+   * :param read: Reads one organisation's rules. Tests pass their own.
    */
-  constructor() {
-    this.goal = "phone_plan";
-    this.have = ["passport", "offer_letter"];
+  constructor(read = readRules) {
+    this.investigation = new Investigation(ORGANISATIONS, read, EXAMPLE);
     this.routes = [];
+    this.exampleRunning = false;
   }
 
   /**
-   * Return the situation, the organisations Catch-22 can ask, and the saved routes.
+   * Return the situation, the organisations Catch-22 can ask, what is known so far, and
+   * the saved routes.
    *
    * :return: Plain JSON data.
    */
   getSituation() {
+    const { goal, have, organisations } = this.investigation.snapshot();
     return {
-      goal: { id: this.goal, label: DOCUMENTS[this.goal] },
-      have: this.have.map((id) => ({ id: id, label: DOCUMENTS[id] })),
-      organisations: structuredClone(ORGANISATIONS),
+      goal: { id: goal, label: DOCUMENTS[goal] },
+      have: have.map((id) => ({ id: id, label: DOCUMENTS[id] })),
+      organisations: organisations.map(({ name, kind, service, page, status }) => ({ name, kind, service, page, status })),
+      finding: this.getFinding(),
       saved_routes: structuredClone(this.routes),
     };
+  }
+
+  /**
+   * Return what the answers so far show, worked out by code, for the assistant to pass on.
+   *
+   * :return: The sentences from describe(), and who to ask next, or null.
+   */
+  getFinding() {
+    const snapshot = this.investigation.snapshot();
+    const next = snapshot.organisations.find((org) => org.id === snapshot.askNext);
+    return { ...describe(snapshot), ask_next: next ? next.name : null };
+  }
+
+  /**
+   * Change the visitor's goal and documents.
+   *
+   * :param args: The goal and the documents they have, as ids.
+   * :return: {ok: true, finding}, or {ok: false, reason} while the example runs.
+   */
+  setSituation({ goal, have }) {
+    if (this.exampleRunning) {
+      return { ok: false, reason: EXAMPLE_RUNNING };
+    }
+    this.investigation.setSituation({ goal, have });
+    return { ok: true, finding: this.getFinding() };
+  }
+
+  /**
+   * Find an organisation and check it can be asked now.
+   *
+   * :param name: The organisation's name.
+   * :return: {ok: true, org}, or {ok: false, reason}.
+   */
+  checkAsk(name) {
+    const org = ORGANISATIONS.find((item) => item.name === name);
+    const reason = this.investigation.refusal(org?.id);
+    return reason ? { ok: false, reason: reason } : { ok: true, org: org };
+  }
+
+  /**
+   * Ask one organisation for its rules. The visitor must have agreed first.
+   *
+   * :param name: The organisation's name.
+   * :return: {ok: true, rules, finding}, or {ok: false, reason, finding}.
+   */
+  async askOrganisation(name) {
+    const check = this.checkAsk(name);
+    const answer = check.ok ? await this.investigation.ask(check.org.id) : check;
+    if (!answer.ok) {
+      return { ok: false, reason: answer.reason, finding: this.getFinding() };
+    }
+    const { replies } = this.investigation.snapshot();
+    const rules = replies.find((reply) => reply.organisation === check.org.id).services;
+    return { ok: true, rules: rules, finding: this.getFinding() };
+  }
+
+  /**
+   * Record that the visitor chose not to ask an organisation.
+   *
+   * :param name: The organisation's name.
+   */
+  declineOrganisation(name) {
+    const check = this.checkAsk(name);
+    if (check.ok) {
+      this.investigation.decline(check.org.id);
+    }
+  }
+
+  /**
+   * Run the demo story with no AI and no key: the same steps, checks and approvals as
+   * the assistant, with code choosing who to ask next.
+   *
+   * :param approve: Asks the visitor about one organisation by name, and gives true or false.
+   * :return: {ok: true}, or {ok: false, reason} when something else is being asked.
+   */
+  async runExample(approve) {
+    const asking = this.investigation.snapshot().organisations.some((org) => org.status === "asking");
+    if (this.exampleRunning || asking) {
+      return { ok: false, reason: "Catch-22 is asking an organisation. Try again when it has answered." };
+    }
+    this.exampleRunning = true;
+    try {
+      this.investigation.setSituation(EXAMPLE);
+      this.investigation.reset();
+      let next = this.getFinding().ask_next;
+      while (next) {
+        if (await approve(next)) {
+          await this.askOrganisation(next);
+        } else {
+          this.declineOrganisation(next);
+        }
+        next = this.getFinding().ask_next;
+      }
+      return { ok: true };
+    } finally {
+      this.exampleRunning = false;
+    }
   }
 
   /**
@@ -62,15 +164,18 @@ class Planner {
     if (steps.length > MAX_STEPS) {
       return { ok: false, reason: `A route can have at most ${MAX_STEPS} steps.` };
     }
-    const names = new Set(ORGANISATIONS.map((org) => org.name));
     const readable = [];
     const seen = new Set();
     for (const step of steps) {
-      if (!names.has(step.organisation)) {
+      const org = ORGANISATIONS.find((item) => item.name === step.organisation);
+      if (!org) {
         return { ok: false, reason: `Catch-22 does not know an organisation called "${step.organisation}".` };
       }
       if (!Object.hasOwn(DOCUMENTS, step.document)) {
         return { ok: false, reason: `"${step.document}" is not a document Catch-22 knows.` };
+      }
+      if (!org.gives.includes(step.document)) {
+        return { ok: false, reason: `${org.name} does not give this document: ${DOCUMENTS[step.document]}.` };
       }
       if (seen.has(step.document)) {
         return { ok: false, reason: `The route gets ${DOCUMENTS[step.document]} twice. Each document needs one step.` };

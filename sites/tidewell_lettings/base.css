@@ -98,7 +98,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 
 /* Sections. */
-.section { padding: 64px 0 0; }
+.section { padding-top: 64px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .section-head h2 { font-size: 24px; line-height: 1.2; }
 .section-head p { color: var(--text-2); font-size: 15px; max-width: 36rem; }

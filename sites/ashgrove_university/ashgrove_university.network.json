@@ -40,7 +40,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You tell visitors, and other sites' assistants, which documents {site_name} needs before it gives an enrolment letter for students who accepted a place, which documents it gives, and which documents it accepts instead, and for whom.\n{grounding_rules}\nHow to work:\n- Answer only with documents in the requirements read. Name every needed document, every document given and every exception with its condition. Write document ids such as proof_of_address as plain words. Never add a document, a fee or a waiting time.\n- When another site's assistant asks, end your answer with the requirements read's result as one JSON code block, unchanged, so its code can read it.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You tell visitors, and other sites' assistants, which documents {site_name} needs before it gives an enrolment letter for students who accepted a place, which documents it gives, and which documents it accepts instead, and for whom.\n{grounding_rules}\nHow to work:\n- Answer only with documents in the requirements read. Name every needed document, every document given and every exception with its condition. Write document ids such as proof_of_address as plain words. Never add a document, a fee or a waiting time.\n{cruse_rules}\n",
       "tools": [
         "website_get_requirements"
       ]

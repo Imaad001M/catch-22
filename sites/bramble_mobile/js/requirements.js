@@ -13,8 +13,7 @@ export const REQUIREMENTS = Object.freeze({
         "proof_of_address"
       ],
       "gives": [
-        "phone_plan",
-        "proof_of_address"
+        "phone_plan"
       ]
     }
   ]

@@ -30,7 +30,7 @@
   "labels": {
     "needs": {
       "passport": "Passport",
-      "proof_of_address": "Proof of a local address, such as a lease or a utility or phone bill"
+      "proof_of_address": "Proof of a local address, such as a lease or a utility bill"
     },
     "gives": {
       "bank_account": "Local bank account"

@@ -1,7 +1,10 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
-import { App } from "./js/page.js";
+import { Checker } from "./js/checker.js";
+import { aDocument } from "./js/describe.js";
+import { App, EXAMPLE_RUNNING } from "./js/page.js";
+import { Results } from "./js/results.js";
 
 /**
  * Boots the browser runtime in the page's assistant section.
@@ -22,6 +25,12 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
+    ask_organisation: {
+      title: "Ask this organisation?",
+      sentence: "Catch-22 will contact this organisation's own site and read its published rules. Your messages and documents are not sent.",
+      confirm: "Ask them",
+      decline: "Don't ask",
+    },
     save_route: {
       title: "Save this route?",
       sentence: "We will add this route to your saved routes on this page. Nothing is sent to any organisation.",
@@ -117,6 +126,10 @@ export class AssistantMount {
     // A partner's action can have the same name as one of this page's. It gets the
     // runtime's dialog, which names the partner's origin, and this page's check never runs.
     const own = items.length === 1 && items[0].origin === pageOrigin;
+    // The example asks on its own, so a request from the chat would mix two investigations.
+    if (own && items[0].action === "ask_organisation" && App.page.exampleRunning) {
+      throw new Error(EXAMPLE_RUNNING);
+    }
     if (own && Object.hasOwn(AssistantMount.DIALOGS, items[0].action)) {
       const content = AssistantMount.dialogContent(items[0]);
       if (content.refusal) {
@@ -125,11 +138,31 @@ export class AssistantMount {
         throw new Error(content.refusal);
       }
       confirmed = await new Promise(AssistantMount.openDialog.bind(null, content));
+      if (!confirmed && items[0].action === "ask_organisation") {
+        App.page.declineOrganisation(items[0].arguments.organisation);
+      }
     } else {
       confirmed = await AssistantMount.defaultReview(items);
     }
     AssistantMount.keepFocusInChat();
     return confirmed;
+  }
+
+  /**
+   * Ask the visitor about one organisation with the same dialog the assistant's request
+   * gets. The page's own button uses it, so it works without a key or the runtime.
+   *
+   * :param name: The organisation's name.
+   * :return: True when the visitor agrees.
+   */
+  static approveOrganisation(name) {
+    const content = AssistantMount.dialogContent({
+      action: "ask_organisation",
+      origin: new URL(document.URL).origin,
+      effect: "irreversible",
+      arguments: {organisation: name},
+    });
+    return new Promise(AssistantMount.openDialog.bind(null, content));
   }
 
   /**
@@ -211,6 +244,18 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
+    if (action === "ask_organisation") {
+      const check = App.page.checkAsk(args.organisation);
+      if (!check.ok) {
+        return {refusal: check.reason};
+      }
+      const wanted = App.page.investigation.wantedFrom(check.org.id);
+      return {
+        Organisation: check.org.name,
+        Why: wanted ? `It gives ${aDocument(wanted)}, which you still need` : "Its rules may open another way",
+        Site: new URL(check.org.network).host,
+      };
+    }
     if (action === "save_route") {
       const check = App.page.checkRoute(args);
       if (!check.ok) {
@@ -305,5 +350,7 @@ export class AssistantMount {
 
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
+  Results.mount(App.page, AssistantMount.approveOrganisation);
+  Checker.mount();
   await AssistantMount.start();
 }

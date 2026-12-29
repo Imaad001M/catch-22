@@ -27,7 +27,7 @@ flowchart LR
 - It shows any loop in red, then checks which organisations accept an alternative.
 - It returns an ordered route. Nothing is submitted without the user's approval.
 
-AI handles the conversation and ordinary code handles the logic. The AI never invents a requirement or an exception.
+AI handles the conversation and ordinary code handles the logic. The page's results come from code, and the AI is told to pass them on unchanged.
 
 ## Demo story
 
@@ -61,21 +61,23 @@ You need Node.js 22 or newer. From the repository root:
 sh scripts/serve_all.sh
 ```
 
-Open http://127.0.0.1:8080, scroll to **Ask Catch-22**, open **AI model settings** and add
+Open http://127.0.0.1:8080 and select **Run the example** to see the trap and the way out with no
+AI key. Then try **What if an answer changed?** beside the map, and **Check your own rules** to test
+any set of rules. To use the assistant, scroll to **Ask Catch-22**, open **AI model settings** and add
 your own key (Otari, OpenRouter or another provider). Use a key with a low spending limit:
 on this machine the runtime keeps it in a cookie other local pages can read.
 
 **Changing an organisation's rules:** edit `orgs/<name>.json`, then run
-`sh scripts/test_all.sh`. It rebuilds all five sites and runs their tests. Never edit
+`sh scripts/test_all.sh`. It rebuilds all five sites and runs every test. Never edit
 generated files (`sites/<org>/*`, `catch22.hocon`, `*.network.json`) by hand.
 
 **How the rules reach the agent.** Each organisation publishes its rules once, in
 `orgs/<name>.json`. Its page lists them, and its agent can only read them through a
 `get_requirements` lookup that other sites may also use. The agent answers "I don't know"
-for anything else, and ends answers to other sites with the rules as a JSON block in the
-team's requirement format ([docs/requirement-format.md](docs/requirement-format.md)), so the
-deadlock engine can pass it straight to `checkRequirements`. The site generator runs that
-same check, so a site whose rules the engine would reject is never built.
+for anything else. Catch-22 reads the same lookup directly, with no AI in between, and passes it
+to the deadlock engine. The site generator runs the engine's `checkRequirements` on it too, so a
+site whose rules the engine would reject is never built.
+[How the parts connect](docs/integration.md) has the details.
 
 **Design.** All five sites share one design, *Wayfinding*: Catch-22 is drawn as a transit
 map out of a paperwork maze, each organisation is a station in its own line colour, and
@@ -83,8 +85,9 @@ every document is a stop. It lives in `design/wayfinding.css`, which the build s
 into each site as `base.css`. Change it there, then run `sh scripts/test_all.sh`.
 
 **Before hosting:** each site needs its own https address, so Catch-22 shows a consent
-card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run
-`sh scripts/test_all.sh`, then host each `sites/<name>/` folder as a static site.
+card before asking it. `sh scripts/build_hosted.sh catch22` builds and tests all five in `dist/`
+with addresses such as `https://catch22-larkspur-bank.vercel.app`. Add `--deploy` to publish them
+with your Vercel account. Then run the organisers' checker on `https://catch22-hub.vercel.app/`.
 
 ## Who does what
 

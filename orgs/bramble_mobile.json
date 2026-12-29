@@ -16,8 +16,7 @@
         "proof_of_address"
       ],
       "gives": [
-        "phone_plan",
-        "proof_of_address"
+        "phone_plan"
       ]
     }
   ],
@@ -27,8 +26,7 @@
       "proof_of_address": "Proof of a local address, such as a lease"
     },
     "gives": {
-      "phone_plan": "Monthly phone plan",
-      "proof_of_address": "Proof of address (the phone bill)"
+      "phone_plan": "Monthly phone plan"
     }
   },
   "not_supported": "plan prices, handsets, coverage, prepaid SIM cards, signing up online"

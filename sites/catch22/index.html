@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catch-22: find the way out of bureaucratic deadlocks</title>
-  <meta name="description" content="Catch-22 asks each organisation's own assistant what it needs and gives, so you can see where their rules trap you.">
+  <meta name="description" content="Catch-22 asks each organisation's own site what it needs and gives, so you can see where their rules trap you.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="site.js"></script>
@@ -17,8 +17,9 @@
         Catch-22
       </a>
       <nav class="nav-links" aria-label="Sections">
+        <a href="#map-card">The map</a>
         <a href="#orgs">Organisations</a>
-        <a href="#routes">Saved routes</a>
+        <a href="#checker">Check your rules</a>
       </nav>
       <a class="button button-primary button-small" href="#assistant">Ask Catch-22</a>
     </div>
@@ -29,60 +30,60 @@
         <h1>Find the way out of a paperwork loop</h1>
         <p class="lead">To open a bank account you need an address. To get an address you need a bank account. Catch-22 asks each organisation what it needs, so you can see the trap and the way out.</p>
         <div class="actions">
-          <a class="button button-primary" href="#assistant">Ask Catch-22</a>
-          <a class="button button-secondary" href="#orgs">See the organisations</a>
+          <button id="run-example" class="button button-primary" type="button">Run the example</button>
+          <a class="button button-secondary" href="#assistant">Ask Catch-22</a>
+        </div>
+        <p class="hero-note">The example needs no AI key. You agree before Catch-22 asks each organisation.</p>
+      </div>
+      <div id="map-card" class="map card">
+        <div class="map-status" role="status">
+          <p id="pretend" class="pretend" hidden>What if, not the real rules</p>
+          <p id="finding">No organisation has been asked yet.</p>
+        </div>
+        <svg id="map" viewBox="0 36 676 362" role="img" aria-label="Map. No organisation has been asked yet."></svg>
+        <p class="map-key">
+          <span class="key key-need">Waits for a document</span>
+          <span class="key key-loop">The trap</span>
+          <span class="key key-route">The way out</span>
+        </p>
+        <fieldset id="what-if" class="what-if" hidden>
+          <legend>What if an answer changed?</legend>
+          <p>Pick a change and watch the map. The real rules stay the same, and only the organisation can say if a change is safe.</p>
+          <div id="what-if-options"></div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="findings" class="section wrap" aria-labelledby="findings-heading" hidden>
+      <div class="section-head">
+        <h2 id="findings-heading">What Catch-22 found</h2>
+        <p>Plain code works this out from the organisations' own rules, not AI.</p>
+      </div>
+      <div class="findings card">
+        <div id="loops-block" class="finding finding-loop" hidden>
+          <h3>The trap</h3>
+          <ul id="loops"></ul>
+        </div>
+        <div id="route-block" class="finding" hidden>
+          <h3>The way out</h3>
+          <ol id="route" class="stops way-out"></ol>
+        </div>
+        <div id="problems-block" class="finding" hidden>
+          <h3>No answer</h3>
+          <ul id="problems"></ul>
         </div>
       </div>
-      <figure class="map card">
-        <div class="map-scroll">
-        <svg viewBox="0 0 640 400" role="img" aria-labelledby="map-title">
-          <title id="map-title">The demo trap: Larkspur Bank needs proof of address, which Tidewell Lettings gives only to people with a bank account. The way out starts at Ashgrove University, whose enrolment letter the bank accepts for new students, then runs through the bank, the landlord and Bramble Mobile to a phone plan.</title>
-          <circle cx="360" cy="170" r="84" fill="none" stroke="#c8102e" stroke-width="8"/>
-          <path d="M24 330H196Q276 330 276 250V170A84 84 0 0 1 444 170V250Q444 330 524 330H616" fill="none" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M24 316v28M616 316v28" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-          <g fill="#fff" stroke-width="5">
-            <circle cx="196" cy="330" r="9" stroke="#5b2a86"/>
-            <circle cx="276" cy="170" r="11" stroke="#1d4e89"/>
-            <circle cx="444" cy="170" r="11" stroke="#7a3b12"/>
-            <circle cx="524" cy="330" r="9" stroke="#1f6b3a"/>
-          </g>
-          <g class="map-station">
-            <text x="24" y="374">You</text>
-            <text x="196" y="374" text-anchor="middle">Ashgrove University</text>
-            <text x="256" y="175" text-anchor="end">Larkspur Bank</text>
-            <text x="464" y="175">Tidewell Lettings</text>
-            <text x="524" y="374" text-anchor="middle">Bramble Mobile</text>
-            <text x="616" y="298" text-anchor="end">Phone plan</text>
-          </g>
-          <g class="map-doc">
-            <text x="110" y="312" text-anchor="middle">passport, offer letter</text>
-            <text x="240" y="276" text-anchor="end">enrolment letter</text>
-            <text x="360" y="68" text-anchor="middle">bank account →</text>
-            <text x="360" y="282" text-anchor="middle" class="map-doc-loop">← proof of address</text>
-          </g>
-          <text x="360" y="166" text-anchor="middle" class="map-loop">The loop</text>
-          <g class="map-doc" text-anchor="middle">
-            <text x="360" y="186">each office needs</text>
-            <text x="360" y="200">the other's paper</text>
-          </g>
-        </svg>
-        </div>
-        <figcaption>
-          <span class="key key-loop">The loop: each needs a document only the other gives</span>
-          <span class="key key-route">The way out: the bank takes an enrolment letter from new students</span>
-        </figcaption>
-      </figure>
     </section>
 
     <section class="section wrap" aria-labelledby="situation-heading">
       <div class="section-head">
         <h2 id="situation-heading">Your situation</h2>
-        <p>You have just moved to a new city</p>
+        <p>You have just moved to a new city. Tell the assistant if yours is different.</p>
       </div>
       <div class="journey card">
         <div>
           <p class="meta">You have</p>
-          <ul class="stops journey-stops">
+          <ul id="have" class="stops journey-stops">
             <li class="stop">Passport</li>
             <li class="stop">University offer letter</li>
           </ul>
@@ -90,7 +91,7 @@
         <div class="journey-line" aria-hidden="true"></div>
         <div>
           <p class="meta">You want</p>
-          <ul class="stops journey-stops">
+          <ul id="goal" class="stops journey-stops">
             <li class="stop stop-goal">Phone plan</li>
           </ul>
         </div>
@@ -109,27 +110,77 @@
           <a class="board-name" href="http://127.0.0.1:8084/">Ashgrove University</a>
           <span class="board-kind">The university</span>
           <span class="board-service">An enrolment letter for students who accepted a place</span>
+          <span id="status-ashgrove_university" class="board-status" data-status="not_asked">Not asked yet</span>
         </li>
         <li class="board-row" style="--roundel: #1f6b3a">
           <span class="roundel" aria-hidden="true">B</span>
           <a class="board-name" href="http://127.0.0.1:8083/">Bramble Mobile</a>
           <span class="board-kind">The phone company</span>
           <span class="board-service">A monthly phone plan</span>
+          <span id="status-bramble_mobile" class="board-status" data-status="not_asked">Not asked yet</span>
         </li>
         <li class="board-row" style="--roundel: #1d4e89">
           <span class="roundel" aria-hidden="true">L</span>
           <a class="board-name" href="http://127.0.0.1:8081/">Larkspur Bank</a>
           <span class="board-kind">The bank</span>
           <span class="board-service">A local bank account</span>
+          <span id="status-larkspur_bank" class="board-status" data-status="not_asked">Not asked yet</span>
         </li>
         <li class="board-row" style="--roundel: #7a3b12">
           <span class="roundel" aria-hidden="true">T</span>
           <a class="board-name" href="http://127.0.0.1:8082/">Tidewell Lettings</a>
           <span class="board-kind">The landlord</span>
           <span class="board-service">A lease on a flat or room</span>
+          <span id="status-tidewell_lettings" class="board-status" data-status="not_asked">Not asked yet</span>
         </li>
       </ul>
       <!-- orgs:end -->
+    </section>
+
+    <section id="checker" class="section wrap" aria-labelledby="checker-heading">
+      <div class="section-head">
+        <h2 id="checker-heading">Check your own rules for traps</h2>
+        <p>For organisations that share customers. No single office can see a loop between them, but the same code can. Nothing you type leaves this page.</p>
+      </div>
+      <form id="checker-form" class="checker card">
+        <div class="checker-top">
+          <label>Start from
+            <select id="checker-example" autocomplete="off">
+              <option value="supplier">A small supplier's first big contract</option>
+              <option value="student">A student who has just moved</option>
+              <option value="empty">Empty rules</option>
+            </select>
+          </label>
+          <label>People have <input id="checker-have" maxlength="200" autocomplete="off"></label>
+          <label>People want <input id="checker-want" maxlength="60" autocomplete="off"></label>
+        </div>
+        <table class="checker-table">
+          <thead><tr><th scope="col">Organisation</th><th scope="col">Needs</th><th scope="col">Gives</th><th scope="col">Accepts instead</th></tr></thead>
+          <tbody id="checker-rows"></tbody>
+        </table>
+        <div class="checker-actions">
+          <button id="checker-add" class="button button-secondary button-small" type="button">Add an organisation</button>
+          <p>Put commas between documents. The supplier's rules are made up to show the idea.</p>
+        </div>
+        <div class="checker-result">
+          <p id="checker-headline" class="checker-headline" role="status"></p>
+          <div class="checker-lines">
+            <div id="checker-trap-block" class="finding-loop" hidden>
+              <h3>The trap</h3>
+              <ol id="checker-trap" class="stops way-out trap-line"></ol>
+            </div>
+            <div id="checker-route-block" hidden>
+              <h3>The way out</h3>
+              <ol id="checker-route" class="stops way-out"></ol>
+            </div>
+            <div id="checker-change-block" hidden>
+              <h3>One change that would remove the trap</h3>
+              <p id="checker-change"></p>
+              <p class="checker-note">Only the organisation can say if a change is safe.</p>
+            </div>
+          </div>
+        </div>
+      </form>
     </section>
 
     <section id="routes" class="section wrap" aria-labelledby="routes-heading">
@@ -148,7 +199,7 @@
           <h2 id="assistant-heading">Ask Catch-22</h2>
           <p>Say what you want to get. Catch-22 asks the organisations what they need and give, and shows where their rules depend on each other.</p>
         </div>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before Catch-22 asks an organisation's site, a card shows you the request, and you choose whether to send it. You confirm anything that cannot be undone before it happens.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before Catch-22 asks an organisation's site, it asks you, and you choose whether to go on. You confirm anything that cannot be undone before it happens.</p>
       </div>
       <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
       <div id="agent-app">

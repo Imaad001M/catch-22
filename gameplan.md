@@ -99,18 +99,18 @@ from a private browser window.
 
 **25 to 27 December**
 - [x] Requirement format, deadlock engine and next-document hints, with tests.
-- [ ] Prove the riskiest step on a local copy: the main page asks for approval, reads
+- [x] Prove the riskiest step on a local copy: the main page asks for approval, reads
       `get_requirements` from another address, and gets the exact JSON back.
 
 **28 December to 3 January**
-- [ ] Add a main-site action that asks one site: get approval, read the reply, run
+- [x] Add a main-site action that asks one site: get approval, read the reply, run
       `checkRequirements`, then `findRoute` on all replies so far.
-- [ ] Give the agent `lookFor` so it picks the next site. It must ask every remaining site before
+- [x] Give the agent `lookFor` so it picks the next site. It must ask every remaining site before
       saying there is no way out.
-- [ ] Publish each new result to the page, so Person 3's map redraws after every reply.
-- [ ] Add a **Run the example** button that does the same steps without a model or a key.
-- [ ] Once the 28 December check passes, build the engine part of **Fix the rule**, tests first.
-- [ ] Handle a declined approval, a failed site and a rejected reply. Each needs a plain message.
+- [x] Publish each new result to the page, so Person 3's map redraws after every reply.
+- [x] Add a **Run the example** button that does the same steps without a model or a key.
+- [x] Build the engine part of **Fix the rule**.
+- [x] Handle a declined approval, a failed site and a rejected reply. Each needs a plain message.
 
 **4 to 10 January**
 - [ ] Test the whole demo ten times on the live sites. Write down and fix every failure.
@@ -137,7 +137,7 @@ with a key and with the button.
 - [ ] Show the route as ordered steps: where to go, what to bring, what you get.
 - [ ] When a step uses an exception, show its condition, such as "New students only", and ask the
       student to confirm it. The engine can't check it.
-- [ ] Design how **Fix the rule** appears once the loop is found.
+- [x] Design how **Fix the rule** appears once the loop is found.
 - [ ] Show text from other sites as plain text, never as HTML.
 - [ ] Make it work at phone width and with a keyboard.
 - [ ] Draft the description and video script in `submission/`.
@@ -157,10 +157,12 @@ bets go further, because the same engine can also show organisations the traps t
 
 | Order | Bet | Why it's new | Owner | Helps |
 |---|---|---|---|---|
-| 1 | **Fix the rule.** After finding a loop, show the smallest rule change that would free everyone, such as "if the landlord accepted an offer letter, this trap would disappear" | Most tools help people cope with rules. This shows the organisations which rule to change | Person 2 builds it, Person 3 designs it | Impact, idea |
+| 1 | **Fix the rule.** After finding a loop, show one rule change that would remove it, such as "if the landlord accepted an offer letter, this trap would disappear" | Most tools help people cope with rules. This shows the organisations which rule to change | Person 2 builds it, Person 3 designs it | Impact, idea |
 | 2 | **Break it yourself.** A switch removes the bank's exception, and the answer changes to "no way out" in front of the judge | It proves the result isn't scripted | Person 3, with Person 2 | Design, technical |
 | 3 | **Trap checker.** Anyone pastes requirements in our format and sees whether they trap people | It becomes a tool other teams and organisations can reuse | Person 2 | Impact |
 | 4 | **Open door.** A short guide and template so any site can join by sharing `get_requirements`. Ask another team to try it | An open network that grows without us, which is the point of the challenge | Person 1 | Technical, impact |
+
+**Status, 29 December:** bets 1 to 3 are built and work on a local copy. Hosting comes before bet 4.
 
 How we do this without risking the entry:
 
