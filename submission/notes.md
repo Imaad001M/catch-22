@@ -35,9 +35,10 @@ Also record one chat with a real model for the form's screenshots, once we have 
 | Potential impact | Two sides: a person gets an ordered route, and an organisation sees which rule causes the trap. The format, engine and checker can be reused |
 | Quality of the idea | It finds a loop between organisations and one rule change that would remove it |
 
-A source for the exception: the University of Edinburgh says some UK banks accept its letter as
-proof of address ([bank introductory letter](https://registryservices.ed.ac.uk/bank-introductory-letter)).
-Open the page and check the wording before using it.
+A source for the exception: the University of Edinburgh says a selection of local banks accept its
+letter as proof of a student's term-time address
+([bank introduction letter](https://registryservices.ed.ac.uk/order-documents/bank-letter), read on
+29 December 2026).
 
 ## Questions to be ready for
 
