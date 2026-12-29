@@ -4,25 +4,57 @@
 
 :root { --line: #c8102e; }
 
-/* Hero: the headline and the route map side by side. */
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-top: 80px; }
+/* Hero: the headline and the live map side by side. */
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; padding-top: 56px; }
+.hero-text { padding-top: 32px; }
 .hero h1 { font-size: 56px; line-height: 1.04; letter-spacing: -0.03em; max-width: 11ch; }
 .lead { margin-top: 24px; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 34rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-note { margin-top: 16px; font-size: 14px; color: var(--text-2); }
 
-/* The map: the one rich moment on the page. */
-.map { margin: 0; padding: 24px 24px 20px; }
-.map svg { display: block; width: 100%; height: auto; }
-/* On a phone the map keeps a readable size and scrolls sideways, like a printed line map. */
-.map-scroll { overflow-x: auto; }
-.map-station text { font: 500 15px var(--font); fill: var(--text); }
-.map-doc text, .map-doc { font: 400 12px var(--mono); fill: var(--text-3); }
-.map-doc .map-doc-loop { fill: #a50e26; }
-.map-loop { font: 500 15px var(--font); fill: #a50e26; }
-.map figcaption { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--text-2); }
+/* The map: the one rich moment on the page. js/map.js draws it from the answers. */
+.map { padding: 24px; scroll-margin-top: 16px; }
+.map svg { display: block; width: 100%; height: auto; margin-top: 8px; }
+.map-status { min-height: 56px; }
+#finding { font-size: 20px; line-height: 28px; font-weight: 500; }
+.pretend:not([hidden]) { display: inline-block; }
+.pretend { margin-bottom: 8px; padding: 2px 10px; border-radius: 999px; background: #fff3d6; color: #6b4700; font-size: 14px; font-weight: 500; }
+.map-line { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+.map-need { stroke: #8a93a3; stroke-width: 3; stroke-dasharray: 0.02 0.014; }
+.map-loop { stroke: var(--line); stroke-width: 14; }
+.map-route { stroke: var(--text); stroke-width: 6; }
+.map-end { fill: none; stroke: var(--text); stroke-width: 8; stroke-linecap: round; }
+.map-stop { fill: var(--card); stroke: var(--stop); stroke-width: 5; }
+.map-stop[data-status="not_asked"] { stroke: #8a93a3; stroke-width: 3; stroke-dasharray: 5 4; }
+.map-stop[data-status="asking"] { animation: map-ask 900ms ease-in-out infinite alternate; }
+.map-stop[data-status="declined"],
+.map-stop[data-status="failed"] { fill: var(--raised); stroke: #8a93a3; stroke-width: 3; }
+.map-name { font: 500 15px var(--font); fill: var(--text); }
+/* A white edge keeps words readable where they meet a line. */
+.map-doc { font: 400 12px var(--mono); fill: var(--text-2); paint-order: stroke; stroke: var(--card); stroke-width: 4px; }
+.map-doc-loop { fill: #a50e26; }
+.map-trap { font: 500 17px var(--font); fill: #a50e26; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-loop.map-new, .map-route.map-new { stroke-dasharray: 1; animation: map-grow 900ms var(--ease); }
+  .map-need.map-new { animation: map-appear 500ms var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) { .map-stop[data-status="asking"] { animation: none; } }
+@keyframes map-grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes map-appear { from { opacity: 0; } }
+@keyframes map-ask { to { stroke-width: 9; } }
+.map-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--text-2); }
 .key { display: inline-flex; align-items: center; gap: 8px; }
-.key::before { content: ""; width: 20px; height: 6px; border-radius: 3px; background: var(--text); flex: none; }
-.key-loop::before { background: var(--line); }
+.key::before { content: ""; box-sizing: border-box; width: 20px; height: 6px; border-radius: 3px; background: var(--text); flex: none; }
+.key-loop::before { height: 10px; background: var(--line); }
+.key-need::before { height: 0; border-top: 3px dashed #8a93a3; border-radius: 0; background: none; }
+
+/* What if an answer changed: native radio buttons beside the map. */
+.what-if { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.what-if legend { padding: 0; font-size: 17px; font-weight: 500; }
+.what-if p { margin: 4px 0 8px; font-size: 14px; color: var(--text-2); }
+.what-if label { display: flex; align-items: baseline; gap: 10px; padding: 6px 8px; margin: 0 -8px; border-radius: var(--radius-control); font-size: 14px; line-height: 20px; cursor: pointer; }
+.what-if label:hover, .what-if label:has(:checked) { background: var(--raised); }
+.what-if input { flex: none; margin: 0; accent-color: var(--line); transform: translateY(2px); }
 
 /* Your situation: a journey from what you have to what you want. */
 .journey { display: grid; grid-template-columns: auto minmax(64px, 320px) auto; justify-content: start; gap: 32px; align-items: center; padding: 28px 32px; }
@@ -53,10 +85,7 @@
 
 /* What Catch-22 found: the trap, then the way out as stops on one line. */
 .findings { padding: 24px 28px; }
-.findings-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.findings-top button { flex: none; }
-#finding { font-size: 20px; line-height: 28px; font-weight: 500; }
-.finding { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hair); }
+.finding:not([hidden]) ~ .finding { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hair); }
 .finding h3 { font-size: 17px; margin-bottom: 12px; }
 .finding ul:not(.stops) { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .finding-loop h3::before { content: ""; display: inline-block; box-sizing: border-box; width: 16px; height: 16px; margin-right: 10px; border: 4px solid var(--line); border-radius: 50%; vertical-align: -2px; }
@@ -79,16 +108,22 @@
 body > dialog h2 { font-family: var(--font); font-weight: 500; }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 24px; }
+  .hero-text { padding-top: 0; }
   .hero h1 { font-size: 40px; max-width: 14ch; }
   .journey { grid-template-columns: 1fr; gap: 16px; }
   .journey-line { width: 6px; height: 32px; margin-left: 4px; }
   .board-row { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 16px; }
   .board-kind, .board-service, .board-status { grid-column: 2; text-align: left; }
 }
+/* On a phone the whole map stays in view, so its words are larger inside it. */
 @media (max-width: 600px) {
-  .findings-top { flex-direction: column; align-items: flex-start; }
-  .map svg { width: 560px; max-width: none; }
+  .map { padding: 16px; }
+  #finding { font-size: 17px; line-height: 24px; }
+  .map-name { font-size: 21px; }
+  .map-doc { font-size: 19px; }
+  .map-doc-have, .map-doc-need { display: none; }
+  .map-trap { font-size: 24px; }
 }
 
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
@@ -176,14 +211,20 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dd { margin-bottom: 8px; }
 }
 
-/* The question before each contact, in the page's own design. */
-body > dialog.assistant-review { max-width: 520px; padding: 28px; border: 1px solid var(--hair); border-radius: var(--radius-card); color: var(--text); font: 400 16px/1.5 var(--font); }
-.assistant-review::backdrop { background: rgba(17, 24, 39, 0.4); }
+/* The question before each contact. It sits low and to the left, so the map stays in view. */
+body > dialog.assistant-review { width: min(440px, calc(100vw - 24px)); margin: auto auto 24px max(12px, calc(50vw - 528px)); padding: 24px; border: 1px solid var(--hair); border-radius: var(--radius-card); color: var(--text); font: 400 16px/1.5 var(--font); }
+.assistant-review::backdrop { background: rgba(17, 24, 39, 0.12); }
 .assistant-review h2:focus { outline: none; }
 .assistant-review p { color: var(--text-2); }
-.assistant-review dl { margin: 20px 0; }
+.assistant-review dl { margin: 16px 0; }
 .assistant-review dt { font-weight: 400; color: var(--text-3); }
 .assistant-review summary { font-size: 14px; color: var(--text-2); cursor: pointer; }
 .assistant-review pre { font: 400 12px/18px var(--mono); }
 .assistant-review > button { height: 44px; margin-top: 8px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--line); color: #fff; font: 500 15px/1 var(--font); cursor: pointer; }
 .assistant-review > .assistant-decline { border-color: var(--hair-strong); background: var(--card); color: var(--text); }
+@media (max-width: 600px) {
+  body > dialog.assistant-review { margin-bottom: 12px; padding: 16px; font-size: 15px; }
+  .assistant-review h2 { margin-bottom: 4px; }
+  .assistant-review dl { grid-template-columns: fit-content(40%) 1fr; gap: 2px 12px; margin: 10px 0; }
+  .assistant-review dd { margin-bottom: 0; }
+}

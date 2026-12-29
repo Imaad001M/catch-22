@@ -224,6 +224,24 @@ export class Investigation {
   }
 
   /**
+   * Work out what would happen if some sites had answered differently. A copy asks again,
+   * with the same checks. This investigation, and so the assistant, keeps the real answers.
+   *
+   * :param answers: The different answers by organisation id.
+   * :return: The snapshot of the copy.
+   */
+  async pretend(answers) {
+    const read = async (org) => answers.get(org.id) ?? this.replies.get(org.id);
+    const copy = new Investigation(this.organisations, read, this);
+    copy.progress = new Map(this.progress);
+    for (const id of this.replies.keys()) {
+      copy.progress.set(id, { status: "not_asked", reason: "" });
+      await copy.ask(id);
+    }
+    return copy.snapshot();
+  }
+
+  /**
    * Return everything the page and the assistant need, as plain data.
    *
    * :return: The snapshot.

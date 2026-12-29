@@ -11,14 +11,15 @@ flowchart LR
     E --> P[Snapshot] --> V[Map, page and assistant]
 ```
 
-## Person 3: drawing the map
+## The map and the page
 
-Subscribe to the investigation. The function runs once straight away, then after every change.
+`js/results.js` draws the page after every change, and `js/map.js` draws the map from the same
+snapshot. To add another view, subscribe to the investigation. The function runs once straight away, then after every change.
 
 ```js
 import { App } from "./js/page.js";
 
-const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
+const stop = App.page.investigation.subscribe((snapshot) => drawSomething(snapshot));
 ```
 
 | Field of `snapshot` | What it holds |
@@ -38,10 +39,11 @@ const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
 - Join `loops`, `route` and `fixes` to `organisations` by `organisation`, which is the `id`.
 - `describe(snapshot)` in `js/describe.js` gives ready sentences. The assistant uses the same ones.
 - `js/documents.js` has a readable name for each document id.
-- `js/results.js` fills the status column of the organisations board, then the trap, the way out and
-  the rule changes. The map can sit beside it. If you remove an element it fills from `index.html`,
-  remove its line too.
-- The map at the top of the page is a fixed drawing of the demo. It doesn't use the snapshot yet.
+- `js/map.js` draws only what the answers show. `mapLines(snapshot)` lists the lines, so tests can
+  check them without a browser. A new organisation needs a place in `STATIONS`.
+- **What if an answer changed?** uses `investigation.pretend(answers)`. A copy asks again with the
+  other answers and the same checks. The investigation and the assistant keep the real ones.
+- If you remove an element from `index.html` that `js/results.js` fills, remove its line too.
 - Set text with `textContent`. Conditions and names in `replies` are another site's words, so show
   them as quotes.
 - `App.page.runExample(approve)` runs the demo with no key. `approve(name)` returns a promise of

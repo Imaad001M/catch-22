@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { findRoute } from "./deadlock.js";
 import { DEMO_GOAL, DEMO_HAVE, DEMO_ORGANISATIONS } from "./demo-data.js";
-import { findFixes } from "./fixes.js";
+import { applyFix, dropException, findFixes } from "./fixes.js";
+import { checkRequirements } from "./requirements.js";
 
 // An organisation with one service, both named by the same id.
 function org(id, needs, gives, exceptions) {
@@ -77,4 +78,29 @@ test("suggests nothing when two separate loops block the goal", () => {
   ];
   assert.equal(findRoute(organisations, ["passport"], "goal").loops.length, 2);
   assert.deepEqual(findFixes(organisations, ["passport"], "goal"), []);
+});
+
+// The demo with one organisation's reply changed, which must still be a valid reply.
+function changed(id, change) {
+  return DEMO_ORGANISATIONS.map((reply) => (reply.organisation === id ? checkRequirements(change(reply)) : reply));
+}
+
+test("applyFix makes the suggested change and leaves the real rules alone", () => {
+  const before = structuredClone(DEMO_ORGANISATIONS);
+  for (const fix of demoFixes()) {
+    const { status, loops } = findRoute(changed(fix.organisation, (reply) => applyFix(reply, fix)), DEMO_HAVE, DEMO_GOAL);
+    assert.deepEqual({ status, loops }, { status: "clear", loops: [] });
+  }
+  assert.deepEqual(DEMO_ORGANISATIONS, before);
+});
+
+test("dropException takes away the way out and leaves the real rules alone", () => {
+  const before = structuredClone(DEMO_ORGANISATIONS);
+  const [{ organisation, service, exceptions: [exception] }] = findRoute(DEMO_ORGANISATIONS, DEMO_HAVE, DEMO_GOAL)
+    .route.filter((step) => step.exceptions.length);
+  const without = changed(organisation, (reply) => dropException(reply, { service, ...exception }));
+  const result = findRoute(without, DEMO_HAVE, DEMO_GOAL);
+  assert.equal(result.status, "no_way_out");
+  assert.equal(result.loops.length, 1);
+  assert.deepEqual(DEMO_ORGANISATIONS, before);
 });

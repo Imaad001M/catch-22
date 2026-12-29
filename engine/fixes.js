@@ -6,6 +6,31 @@ import { findRoute, unlock } from "./deadlock.js";
 const MAX_TRIES = 500;
 const MAX_FIXES = 5;
 
+/** Return a copy of a service that needs one document instead of another, from everyone. */
+function swapNeed({ exceptions = [], ...service }, replaces, accepts) {
+  const kept = exceptions.filter((item) => item.replaces !== replaces);
+  const needs = service.needs.map((need) => (need === replaces ? accepts : need));
+  return kept.length ? { ...service, needs, exceptions: kept } : { ...service, needs };
+}
+
+/** Return a copy of a reply with one of its services changed. */
+function changeService(reply, id, change) {
+  return { ...reply, services: reply.services.map((service) => (service.id === id ? change(service) : service)) };
+}
+
+/** Return a copy of an organisation's reply with a change that findFixes suggested. */
+export function applyFix(reply, { service, replaces, accepts }) {
+  return changeService(reply, service, (item) => swapNeed(item, replaces, accepts));
+}
+
+/** Return a copy of an organisation's reply without one exception, given as { service, replaces, accepts }. */
+export function dropException(reply, { service, replaces, accepts }) {
+  return changeService(reply, service, ({ exceptions, ...item }) => {
+    const kept = exceptions.filter((other) => other.replaces !== replaces || other.accepts !== accepts);
+    return kept.length ? { ...item, exceptions: kept } : item;
+  });
+}
+
 /**
  * Find single-need swaps that reach the goal without any exception.
  * Pass replies that checkRequirements has accepted.
@@ -41,8 +66,7 @@ export function findFixes(organisations, have, goal) {
     .sort((a, b) => rank(a) - rank(b))
     .slice(0, MAX_TRIES)
     .filter(({ service, replaces, accepts }) => {
-      const needs = service.needs.map((need) => (need === replaces ? accepts : need));
-      const changed = services.map((item) => (item === service ? { ...service, needs } : item));
+      const changed = services.map((item) => (item === service ? swapNeed(service, replaces, accepts) : item));
       return unlock(changed, have, goal, false).held.has(goal);
     })
     .slice(0, MAX_FIXES)

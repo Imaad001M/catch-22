@@ -18,7 +18,7 @@
       </a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#orgs">Organisations</a>
-        <a href="#findings">The trap</a>
+        <a href="#map-card">The trap</a>
         <a href="#routes">Saved routes</a>
       </nav>
       <a class="button button-primary button-small" href="#assistant">Ask Catch-22</a>
@@ -30,49 +30,49 @@
         <h1>Find the way out of a paperwork loop</h1>
         <p class="lead">To open a bank account you need an address. To get an address you need a bank account. Catch-22 asks each organisation what it needs, so you can see the trap and the way out.</p>
         <div class="actions">
-          <a class="button button-primary" href="#findings">Try the example</a>
+          <button id="run-example" class="button button-primary" type="button">Run the example</button>
           <a class="button button-secondary" href="#assistant">Ask Catch-22</a>
         </div>
+        <p class="hero-note">The example needs no AI key. You agree before Catch-22 asks each organisation.</p>
       </div>
-      <figure class="map card">
-        <div class="map-scroll">
-        <svg viewBox="0 0 640 400" role="img" aria-labelledby="map-title">
-          <title id="map-title">The demo trap: Larkspur Bank needs proof of address, which Tidewell Lettings gives only to people with a bank account. The way out starts at Ashgrove University, whose enrolment letter the bank accepts for new students, then runs through the bank, the landlord and Bramble Mobile to a phone plan.</title>
-          <circle cx="360" cy="170" r="84" fill="none" stroke="#c8102e" stroke-width="8"/>
-          <path d="M24 330H196Q276 330 276 250V170A84 84 0 0 1 444 170V250Q444 330 524 330H616" fill="none" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M24 316v28M616 316v28" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-          <g fill="#fff" stroke-width="5">
-            <circle cx="196" cy="330" r="9" stroke="#5b2a86"/>
-            <circle cx="276" cy="170" r="11" stroke="#1d4e89"/>
-            <circle cx="444" cy="170" r="11" stroke="#7a3b12"/>
-            <circle cx="524" cy="330" r="9" stroke="#1f6b3a"/>
-          </g>
-          <g class="map-station">
-            <text x="24" y="374">You</text>
-            <text x="196" y="374" text-anchor="middle">Ashgrove University</text>
-            <text x="256" y="175" text-anchor="end">Larkspur Bank</text>
-            <text x="464" y="175">Tidewell Lettings</text>
-            <text x="524" y="374" text-anchor="middle">Bramble Mobile</text>
-            <text x="616" y="298" text-anchor="end">Phone plan</text>
-          </g>
-          <g class="map-doc">
-            <text x="110" y="312" text-anchor="middle">passport, offer letter</text>
-            <text x="240" y="276" text-anchor="end">enrolment letter</text>
-            <text x="360" y="68" text-anchor="middle">bank account →</text>
-            <text x="360" y="282" text-anchor="middle" class="map-doc-loop">← proof of address</text>
-          </g>
-          <text x="360" y="166" text-anchor="middle" class="map-loop">The loop</text>
-          <g class="map-doc" text-anchor="middle">
-            <text x="360" y="186">each office needs</text>
-            <text x="360" y="200">the other's paper</text>
-          </g>
-        </svg>
+      <div id="map-card" class="map card">
+        <div class="map-status" role="status">
+          <p id="pretend" class="pretend" hidden>What if, not the real rules</p>
+          <p id="finding">No organisation has been asked yet.</p>
         </div>
-        <figcaption>
-          <span class="key key-loop">The loop: each needs a document only the other gives</span>
-          <span class="key key-route">The way out: the bank takes an enrolment letter from new students</span>
-        </figcaption>
-      </figure>
+        <svg id="map" viewBox="0 36 676 362" role="img" aria-label="Map. No organisation has been asked yet."></svg>
+        <p class="map-key">
+          <span class="key key-need">Waits for a document</span>
+          <span class="key key-loop">The trap</span>
+          <span class="key key-route">The way out</span>
+        </p>
+        <fieldset id="what-if" class="what-if" hidden>
+          <legend>What if an answer changed?</legend>
+          <p>Pick a change and watch the map. The real rules stay the same, and only the organisation can say if a change is safe.</p>
+          <div id="what-if-options"></div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="findings" class="section wrap" aria-labelledby="findings-heading" hidden>
+      <div class="section-head">
+        <h2 id="findings-heading">What Catch-22 found</h2>
+        <p>Plain code works this out from the organisations' own rules, not AI.</p>
+      </div>
+      <div class="findings card">
+        <div id="loops-block" class="finding finding-loop" hidden>
+          <h3>The trap</h3>
+          <ul id="loops"></ul>
+        </div>
+        <div id="route-block" class="finding" hidden>
+          <h3>The way out</h3>
+          <ol id="route" class="stops way-out"></ol>
+        </div>
+        <div id="problems-block" class="finding" hidden>
+          <h3>No answer</h3>
+          <ul id="problems"></ul>
+        </div>
+      </div>
     </section>
 
     <section class="section wrap" aria-labelledby="situation-heading">
@@ -135,35 +135,6 @@
         </li>
       </ul>
       <!-- orgs:end -->
-    </section>
-
-    <section id="findings" class="section wrap" aria-labelledby="findings-heading">
-      <div class="section-head">
-        <h2 id="findings-heading">What Catch-22 found</h2>
-        <p>The example needs no AI key. You agree before Catch-22 asks each organisation.</p>
-      </div>
-      <div class="findings card">
-        <div class="findings-top">
-          <p id="finding" role="status">No organisation has been asked yet.</p>
-          <button id="run-example" class="button button-primary" type="button">Run the example</button>
-        </div>
-        <div id="loops-block" class="finding finding-loop" hidden>
-          <h3>The trap</h3>
-          <ul id="loops"></ul>
-        </div>
-        <div id="route-block" class="finding" hidden>
-          <h3>The way out</h3>
-          <ol id="route" class="stops way-out"></ol>
-        </div>
-        <div id="fixes-block" class="finding" hidden>
-          <h3>Rule changes that would remove the trap</h3>
-          <ul id="fixes"></ul>
-        </div>
-        <div id="problems-block" class="finding" hidden>
-          <h3>No answer</h3>
-          <ul id="problems"></ul>
-        </div>
-      </div>
     </section>
 
     <section id="routes" class="section wrap" aria-labelledby="routes-heading">
