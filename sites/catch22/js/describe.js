@@ -14,6 +14,18 @@ function documentName(id) {
 }
 
 /**
+ * Name a document with "a" where English needs it. A site can send an id we don't know,
+ * and we can't tell whether that one takes "a", so it gets none.
+ *
+ * :param id: The document's id.
+ * :return: The text, such as "a lease" or "proof of address".
+ */
+export function aDocument(id) {
+  const countable = Object.hasOwn(DOCUMENTS, id) && id !== "proof_of_address";
+  return `${countable ? "a " : ""}${documentName(id)}`;
+}
+
+/**
  * Join names with commas and a last word.
  *
  * :param items: The names.
@@ -65,7 +77,7 @@ function headline({ goal, organisations, result, askNext, unheard, final }, name
     return `${soFar} Next, ask ${name(askNext)}.`;
   }
   if (final) {
-    const wanted = result.lookFor.slice(0, 5).map(documentName);
+    const wanted = result.lookFor.slice(0, 5).map(aDocument);
     const hint = wanted.length ? ` None of them gives ${list(wanted, "or")}, which could help.` : "";
     return `${soFar} All ${organisations.length} organisations answered, and none of them opens a way out.${hint}`;
   }
@@ -86,19 +98,19 @@ export function describe(snapshot) {
   return {
     headline: headline(snapshot, name),
     loops: loops.slice(0, 3).map((loop) => `${loop.map((step, index) => (
-      `${name(step.organisation)} needs ${documentName(step.needs)} from ${name(loop[(index + 1) % loop.length].organisation)}`
+      `${name(step.organisation)} needs ${aDocument(step.needs)} from ${name(loop[(index + 1) % loop.length].organisation)}`
     )).join(", and ")}.`),
     route: route.map((step) => {
-      const bring = step.uses.length ? `bring ${list(step.uses.map(documentName))}` : "bring nothing";
+      const bring = step.uses.length ? `bring ${list(step.uses.map(aDocument))}` : "bring nothing";
       const conditions = step.exceptions.map((item) => item.condition).filter(Boolean).map(quote);
       const check = conditions.length ? ` Check this applies to you: ${list(conditions)}.` : "";
-      return `${name(step.organisation)}: ${bring}. You get ${list(step.gives.map(documentName))}.${check}`;
+      return `${name(step.organisation)}: ${bring}. You get ${list(step.gives.map(aDocument))}.${check}`;
     }),
     // While there are still sites to ask, a rule change would be a guess.
     fixes: (snapshot.askNext ? [] : snapshot.fixes).map((fix) => {
       const everyone = fix.widens === null ? "" : " from everyone";
       const now = fix.widens ? ` Today it does this with a condition: ${quote(fix.widens)}.` : "";
-      return `If ${name(fix.organisation)} accepted ${documentName(fix.accepts)}${everyone} instead of ${documentName(fix.replaces)}, this trap would disappear.${now}`;
+      return `If ${name(fix.organisation)} accepted ${aDocument(fix.accepts)}${everyone} instead of ${aDocument(fix.replaces)}, this trap would disappear.${now}`;
     }),
     problems: snapshot.organisations.filter((org) => org.status === "declined" || org.status === "failed").map((org) => (
       org.status === "declined" ? `${org.name} was not asked, because you chose not to.` : org.reason

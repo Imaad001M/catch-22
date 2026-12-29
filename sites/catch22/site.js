@@ -1,6 +1,7 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
+import { aDocument } from "./js/describe.js";
 import { App, EXAMPLE_RUNNING } from "./js/page.js";
 import { Results } from "./js/results.js";
 
@@ -244,9 +245,15 @@ export class AssistantMount {
   static reviewDetails(action, args) {
     if (action === "ask_organisation") {
       const check = App.page.checkAsk(args.organisation);
-      return check.ok
-        ? {Organisation: check.org.name, Site: new URL(check.org.network).host}
-        : {refusal: check.reason};
+      if (!check.ok) {
+        return {refusal: check.reason};
+      }
+      const wanted = App.page.investigation.wantedFrom(check.org.id);
+      return {
+        Organisation: check.org.name,
+        Why: wanted ? `It gives ${aDocument(wanted)}, which you still need` : "Its rules may open another way",
+        Site: new URL(check.org.network).host,
+      };
     }
     if (action === "save_route") {
       const check = App.page.checkRoute(args);

@@ -195,6 +195,17 @@ export class Investigation {
   }
 
   /**
+   * Give the missing document that makes an organisation worth asking.
+   *
+   * :param id: The organisation's id.
+   * :return: The document's id, or null when it gives nothing that is still looked for.
+   */
+  wantedFrom(id) {
+    const { gives } = this.organisations.find((org) => org.id === id);
+    return this.snapshot().result.lookFor.find((document) => gives.includes(document)) ?? null;
+  }
+
+  /**
    * Choose who to ask next: whoever offers the first document still being looked for,
    * then anyone else who could change the result.
    *

@@ -65,9 +65,9 @@ test("describes the result in plain sentences", async () => {
   await askAll(investigation);
   const found = describe(investigation.snapshot());
   assert.equal(found.headline, "The normal rules trap you, but an exception opens a way to your phone plan.");
-  assert.deepEqual(found.loops, ["Larkspur Bank needs proof of address from Tidewell Lettings, and Tidewell Lettings needs local bank account from Larkspur Bank."]);
-  assert.equal(found.route[1], "Larkspur Bank: bring passport and university enrolment letter. You get local bank account. Check this applies to you: \"New students only\".");
-  assert.equal(found.fixes[0], "If Larkspur Bank accepted university enrolment letter from everyone instead of proof of address, this trap would disappear. Today it does this with a condition: \"New students only\".");
+  assert.deepEqual(found.loops, ["Larkspur Bank needs proof of address from Tidewell Lettings, and Tidewell Lettings needs a local bank account from Larkspur Bank."]);
+  assert.equal(found.route[1], "Larkspur Bank: bring a passport and a university enrolment letter. You get a local bank account. Check this applies to you: \"New students only\".");
+  assert.equal(found.fixes[0], "If Larkspur Bank accepted a university enrolment letter from everyone instead of proof of address, this trap would disappear. Today it does this with a condition: \"New students only\".");
   assert.deepEqual(found.problems, []);
 });
 
@@ -221,7 +221,7 @@ test("the approval names the organisation and its site, and refuses a second ask
 test("names a document that no organisation gives", async () => {
   const investigation = start(read, { goal: "phone_plan", have: ["passport"] });
   await askAll(investigation);
-  assert.match(describe(investigation.snapshot()).headline, /None of them gives university offer letter, which could help\./);
+  assert.match(describe(investigation.snapshot()).headline, /None of them gives a university offer letter, which could help\./);
 });
 
 test("a way out by exception is not final while the normal rules could still work", async (t) => {
@@ -275,4 +275,15 @@ test("the example and the assistant do not run over each other", async () => {
   assert.equal((await App.page.runExample(async () => true)).ok, false);
   release();
   assert.equal((await asking).ok, true);
+});
+
+test("the approval says why Catch-22 wants to ask", async () => {
+  const why = (name) => AssistantMount.reviewDetails("ask_organisation", { organisation: name }).Why;
+  App.page.investigation.read = read;
+  App.page.investigation.reset();
+  App.page.setSituation({ goal: "phone_plan", have: ["passport", "offer_letter"] });
+  assert.equal(why("Bramble Mobile"), "It gives a phone plan, which you still need");
+  assert.equal(why("Larkspur Bank"), "Its rules may open another way");
+  await App.page.askOrganisation("Bramble Mobile");
+  assert.equal(why("Larkspur Bank"), "It gives a local bank account, which you still need");
 });

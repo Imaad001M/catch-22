@@ -175,3 +175,15 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* The question before each contact, in the page's own design. */
+body > dialog.assistant-review { max-width: 520px; padding: 28px; border: 1px solid var(--hair); border-radius: var(--radius-card); color: var(--text); font: 400 16px/1.5 var(--font); }
+.assistant-review::backdrop { background: rgba(17, 24, 39, 0.4); }
+.assistant-review h2:focus { outline: none; }
+.assistant-review p { color: var(--text-2); }
+.assistant-review dl { margin: 20px 0; }
+.assistant-review dt { font-weight: 400; color: var(--text-3); }
+.assistant-review summary { font-size: 14px; color: var(--text-2); cursor: pointer; }
+.assistant-review pre { font: 400 12px/18px var(--mono); }
+.assistant-review > button { height: 44px; margin-top: 8px; padding: 0 20px; border: 1px solid transparent; border-radius: var(--radius-control); background: var(--line); color: #fff; font: 500 15px/1 var(--font); cursor: pointer; }
+.assistant-review > .assistant-decline { border-color: var(--hair-strong); background: var(--card); color: var(--text); }

@@ -24,7 +24,7 @@ const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
 | Field of `snapshot` | What it holds |
 |---|---|
 | `goal`, `have` | The wanted document's id, and the ids the visitor has |
-| `organisations` | Every site, with `id`, `name`, `kind`, `page`, `status` and `reason` |
+| `organisations` | Every site, with `id`, `name`, `kind`, `color`, `page`, `status` and `reason` |
 | `replies` | The checked rules of the sites that answered, in the [requirement format](requirement-format.md) |
 | `result` | What `findRoute` returned: `status`, `loops`, `missing`, `lookFor` and `route` |
 | `fixes` | What `findFixes` returned. Show it once `askNext` is `null` |
@@ -38,8 +38,10 @@ const stop = App.page.investigation.subscribe((snapshot) => drawMap(snapshot));
 - Join `loops`, `route` and `fixes` to `organisations` by `organisation`, which is the `id`.
 - `describe(snapshot)` in `js/describe.js` gives ready sentences. The assistant uses the same ones.
 - `js/documents.js` has a readable name for each document id.
-- `js/results.js` is a plain text version. Restyle it, or replace it and its `Results.mount` line
-  in `site.js`. If you remove an element it fills from `index.html`, remove its line too.
+- `js/results.js` fills the status column of the organisations board, then the trap, the way out and
+  the rule changes. The map can sit beside it. If you remove an element it fills from `index.html`,
+  remove its line too.
+- The map at the top of the page is a fixed drawing of the demo. It doesn't use the snapshot yet.
 - Set text with `textContent`. Conditions and names in `replies` are another site's words, so show
   them as quotes.
 - `App.page.runExample(approve)` runs the demo with no key. `approve(name)` returns a promise of
