@@ -8,6 +8,28 @@ Our entry for the Open Agentic Web Challenge (Cognizant, on Devpost). **Deadline
 
 A printable version of the team split is in [Catch-22 Team Split.pdf](Catch-22%20Team%20Split.pdf).
 
+## Try it on your computer
+
+You need Node.js 22 or newer. From the repository root, start all five sites:
+
+```shell
+sh scripts/serve_all.sh
+```
+
+Then open them in your browser. They only work while that command is running, and only on
+the computer running it.
+
+| Site | Local address |
+|---|---|
+| **Catch-22** (start here) | [http://127.0.0.1:8080](http://127.0.0.1:8080) |
+| Larkspur Bank | [http://127.0.0.1:8081](http://127.0.0.1:8081) |
+| Tidewell Lettings (landlord) | [http://127.0.0.1:8082](http://127.0.0.1:8082) |
+| Bramble Mobile (phone company) | [http://127.0.0.1:8083](http://127.0.0.1:8083) |
+| Ashgrove University | [http://127.0.0.1:8084](http://127.0.0.1:8084) |
+
+To chat with the agents, add your own AI key under **AI model settings** on the page. More
+detail is in [Running the sites](#running-the-sites-person-1s-work).
+
 ## The problem
 
 You move to a new country. The bank wants proof of address, which comes from a lease. The landlord only gives a lease to someone with a local bank account. Each rule makes sense alone, but together they trap you.
