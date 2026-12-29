@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Catch-22 asks each organisation's own assistant what it needs and gives, so you can see where their rules trap you.",
+    "description": "Catch-22 asks each organisation's own site what it needs and gives, so you can see where their rules trap you.",
     "sample_queries": [
       "I just moved here with a passport and an offer letter. What does each organisation need from me?",
       "Ask the bank and the landlord what they need, and tell me if they depend on each other.",

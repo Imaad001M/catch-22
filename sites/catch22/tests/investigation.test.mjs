@@ -372,3 +372,9 @@ test("a changed rule shows on the page, and the assistant still hears the real o
   App.page.setSituation({ goal: "lease", have: ["passport", "enrolment_letter"] });
   assert.ok(!shown("pretend"));
 });
+
+test("a saved route can't get a document from an organisation that doesn't give it", () => {
+  const route = (organisation) => ({ steps: [{ organisation, document: "lease" }] });
+  assert.equal(App.page.checkRoute(route("Bramble Mobile")).reason, "Bramble Mobile does not give this document: Lease.");
+  assert.equal(App.page.checkRoute(route("Tidewell Lettings")).ok, true);
+});

@@ -1,6 +1,7 @@
 // Mounts the assistant inside the existing page. Load it with:
 //   <script type="module" src="site.js"></script>
 // The page needs the mount markup from assistant-section.html.
+import { Checker } from "./js/checker.js";
 import { aDocument } from "./js/describe.js";
 import { App, EXAMPLE_RUNNING } from "./js/page.js";
 import { Results } from "./js/results.js";
@@ -350,5 +351,6 @@ export class AssistantMount {
 // Boot only in a browser. Node tests import this file to check the dialog's words.
 if (typeof window !== "undefined") {
   Results.mount(App.page, AssistantMount.approveOrganisation);
+  Checker.mount();
   await AssistantMount.start();
 }

@@ -164,15 +164,18 @@ class Planner {
     if (steps.length > MAX_STEPS) {
       return { ok: false, reason: `A route can have at most ${MAX_STEPS} steps.` };
     }
-    const names = new Set(ORGANISATIONS.map((org) => org.name));
     const readable = [];
     const seen = new Set();
     for (const step of steps) {
-      if (!names.has(step.organisation)) {
+      const org = ORGANISATIONS.find((item) => item.name === step.organisation);
+      if (!org) {
         return { ok: false, reason: `Catch-22 does not know an organisation called "${step.organisation}".` };
       }
       if (!Object.hasOwn(DOCUMENTS, step.document)) {
         return { ok: false, reason: `"${step.document}" is not a document Catch-22 knows.` };
+      }
+      if (!org.gives.includes(step.document)) {
+        return { ok: false, reason: `${org.name} does not give this document: ${DOCUMENTS[step.document]}.` };
       }
       if (seen.has(step.document)) {
         return { ok: false, reason: `The route gets ${DOCUMENTS[step.document]} twice. Each document needs one step.` };

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catch-22: find the way out of bureaucratic deadlocks</title>
-  <meta name="description" content="Catch-22 asks each organisation's own assistant what it needs and gives, so you can see where their rules trap you.">
+  <meta name="description" content="Catch-22 asks each organisation's own site what it needs and gives, so you can see where their rules trap you.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="site.js"></script>
@@ -17,9 +17,9 @@
         Catch-22
       </a>
       <nav class="nav-links" aria-label="Sections">
+        <a href="#map-card">The map</a>
         <a href="#orgs">Organisations</a>
-        <a href="#map-card">The trap</a>
-        <a href="#routes">Saved routes</a>
+        <a href="#checker">Check your rules</a>
       </nav>
       <a class="button button-primary button-small" href="#assistant">Ask Catch-22</a>
     </div>
@@ -135,6 +135,52 @@
         </li>
       </ul>
       <!-- orgs:end -->
+    </section>
+
+    <section id="checker" class="section wrap" aria-labelledby="checker-heading">
+      <div class="section-head">
+        <h2 id="checker-heading">Check your own rules for traps</h2>
+        <p>For organisations that share customers. No single office can see a loop between them, but the same code can. Nothing you type leaves this page.</p>
+      </div>
+      <form id="checker-form" class="checker card">
+        <div class="checker-top">
+          <label>Start from
+            <select id="checker-example" autocomplete="off">
+              <option value="supplier">A small supplier's first big contract</option>
+              <option value="student">A student who has just moved</option>
+              <option value="empty">Empty rules</option>
+            </select>
+          </label>
+          <label>People have <input id="checker-have" maxlength="200" autocomplete="off"></label>
+          <label>People want <input id="checker-want" maxlength="60" autocomplete="off"></label>
+        </div>
+        <table class="checker-table">
+          <thead><tr><th scope="col">Organisation</th><th scope="col">Needs</th><th scope="col">Gives</th><th scope="col">Accepts instead</th></tr></thead>
+          <tbody id="checker-rows"></tbody>
+        </table>
+        <div class="checker-actions">
+          <button id="checker-add" class="button button-secondary button-small" type="button">Add an organisation</button>
+          <p>Put commas between documents. The supplier's rules are made up to show the idea.</p>
+        </div>
+        <div class="checker-result">
+          <p id="checker-headline" class="checker-headline" role="status"></p>
+          <div class="checker-lines">
+            <div id="checker-trap-block" class="finding-loop" hidden>
+              <h3>The trap</h3>
+              <ol id="checker-trap" class="stops way-out trap-line"></ol>
+            </div>
+            <div id="checker-route-block" hidden>
+              <h3>The way out</h3>
+              <ol id="checker-route" class="stops way-out"></ol>
+            </div>
+            <div id="checker-change-block" hidden>
+              <h3>One change that would remove the trap</h3>
+              <p id="checker-change"></p>
+              <p class="checker-note">Only the organisation can say if a change is safe.</p>
+            </div>
+          </div>
+        </div>
+      </form>
     </section>
 
     <section id="routes" class="section wrap" aria-labelledby="routes-heading">

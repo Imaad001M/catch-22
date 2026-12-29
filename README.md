@@ -27,7 +27,7 @@ flowchart LR
 - It shows any loop in red, then checks which organisations accept an alternative.
 - It returns an ordered route. Nothing is submitted without the user's approval.
 
-AI handles the conversation and ordinary code handles the logic. The AI never invents a requirement or an exception.
+AI handles the conversation and ordinary code handles the logic. The page's results come from code, and the AI is told to pass them on unchanged.
 
 ## Demo story
 

@@ -95,6 +95,27 @@
 .button { cursor: pointer; }
 .button:disabled { opacity: 0.55; cursor: default; }
 
+/* Check your own rules: a table to type in, and the same trap and way out below it. */
+.checker { padding: 24px 28px; }
+.checker label, .checker th { font-size: 13px; font-weight: 400; color: var(--text-2); text-align: left; }
+.checker-top { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 16px; }
+.checker-top label { display: grid; gap: 4px; }
+.checker input, .checker select { width: 100%; height: 40px; padding: 0 10px; border: 1px solid var(--hair-strong); border-radius: var(--radius-control); background: var(--card); color: var(--text); font: 400 14px/1 var(--font); }
+.checker-table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; }
+.checker-table th, .checker-table td { padding: 4px 8px 4px 0; }
+.checker-table th:last-child, .checker-table td:last-child { width: 38%; padding-right: 0; }
+.checker-table th:first-child { width: 16%; }
+.checker-table th:nth-child(2) { width: 26%; }
+.checker-actions { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-size: 14px; color: var(--text-2); }
+.checker-actions button { flex: none; }
+.checker-result { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hair); }
+.checker-headline { font-size: 20px; line-height: 28px; font-weight: 500; }
+.checker-lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.checker-lines h3 { margin: 20px 0 12px; font-size: 17px; }
+.checker-lines small { display: block; font-size: 14px; color: var(--text-2); }
+.checker-note { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+.way-out.trap-line .stop:not(:last-child)::after { background: var(--line); }
+
 /* Saved routes: each route as a line of stops. */
 .routes { padding: 24px 28px; }
 #no-routes { color: var(--text-2); }
@@ -115,6 +136,15 @@ body > dialog h2 { font-family: var(--font); font-weight: 500; }
   .journey-line { width: 6px; height: 32px; margin-left: 4px; }
   .board-row { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 16px; }
   .board-kind, .board-service, .board-status { grid-column: 2; text-align: left; }
+  .checker-top, .checker-lines { grid-template-columns: 1fr; }
+  .checker-lines { gap: 0; }
+  /* Each row becomes its own block, with the column names beside the boxes. */
+  .checker-table, .checker-table tbody, .checker-table tr, .checker-table td { display: block; }
+  .checker-table thead { display: none; }
+  .checker-table tr { padding: 12px 0; border-top: 1px solid var(--hair); }
+  .checker-table td, .checker-table td:last-child { display: grid; grid-template-columns: 96px 1fr; align-items: center; width: auto; padding: 4px 0; }
+  .checker-table td::before { content: attr(data-label); font-size: 13px; color: var(--text-2); }
+  .checker-actions { flex-wrap: wrap; }
 }
 /* On a phone the whole map stays in view, so its words are larger inside it. */
 @media (max-width: 600px) {
