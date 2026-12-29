@@ -62,7 +62,8 @@ sh scripts/serve_all.sh
 ```
 
 Open http://127.0.0.1:8080 and select **Run the example** to see the trap and the way out with no
-AI key. To use the assistant, scroll to **Ask Catch-22**, open **AI model settings** and add
+AI key. Then try **What if an answer changed?** beside the map, and **Check your own rules** to test
+any set of rules. To use the assistant, scroll to **Ask Catch-22**, open **AI model settings** and add
 your own key (Otari, OpenRouter or another provider). Use a key with a low spending limit:
 on this machine the runtime keeps it in a cookie other local pages can read.
 
@@ -84,8 +85,9 @@ every document is a stop. It lives in `design/wayfinding.css`, which the build s
 into each site as `base.css`. Change it there, then run `sh scripts/test_all.sh`.
 
 **Before hosting:** each site needs its own https address, so Catch-22 shows a consent
-card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run
-`sh scripts/test_all.sh`, then host each `sites/<name>/` folder as a static site.
+card before asking it. `sh scripts/build_hosted.sh catch22` builds and tests all five in `dist/`
+with addresses such as `https://catch22-larkspur-bank.vercel.app`. Add `--deploy` to publish them
+with your Vercel account. Then run the organisers' checker on `https://catch22-hub.vercel.app/`.
 
 ## Who does what
 

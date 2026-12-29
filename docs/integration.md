@@ -59,8 +59,8 @@ const stop = App.page.investigation.subscribe((snapshot) => drawSomething(snapsh
   The browser console says exactly what was wrong.
 - `scripts/make_hub_site.mjs` copies `engine/` into `sites/catch22/engine/`, because each site is
   hosted on its own. Edit the files in `engine/`, never the copies.
-- For hosting, add `"origin": "https://..."` to each `orgs/<name>.json` and run
-  `sh scripts/test_all.sh`. Every address in the main site follows from it.
+- For hosting, `sh scripts/build_hosted.sh <prefix>` builds a copy in `dist/` with https addresses.
+  It sets `"origin"` for each site there, and every address in the main site follows from it.
 
 ## What the assistant can do
 
