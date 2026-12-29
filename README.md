@@ -74,7 +74,14 @@ generated files (`sites/<org>/*`, `catch22.hocon`, `*.network.json`) by hand.
 `orgs/<name>.json`. Its page lists them, and its agent can only read them through a
 `get_requirements` lookup that other sites may also use. The agent answers "I don't know"
 for anything else. Catch-22 reads the same lookup directly, with no AI in between, and passes it
-to the deadlock engine. [How the parts connect](docs/integration.md) has the details.
+to the deadlock engine. The site generator runs the engine's `checkRequirements` on it too, so a
+site whose rules the engine would reject is never built.
+[How the parts connect](docs/integration.md) has the details.
+
+**Design.** All five sites share one design, *Wayfinding*: Catch-22 is drawn as a transit
+map out of a paperwork maze, each organisation is a station in its own line colour, and
+every document is a stop. It lives in `design/wayfinding.css`, which the build scripts copy
+into each site as `base.css`. Change it there, then run `sh scripts/test_all.sh`.
 
 **Before hosting:** each site needs its own https address, so Catch-22 shows a consent
 card before asking it. Add `"origin": "https://..."` to each `orgs/<name>.json`, run

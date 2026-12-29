@@ -173,17 +173,24 @@ const organisations = orgs.map((org) => ({
   id: org.network,
   name: org.name,
   kind: org.kind,
+  color: org.color,
   service: org.service,
-  gives: org.gives.map((item) => item.id),
+  gives: [...new Set(org.services.flatMap((service) => service.gives))],
   page: org.page,
   network: org.url,
 }));
 
 writeFileSync(join(OUT, `${NETWORK}.hocon`), hocon);
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const orgList = orgs.map((org) => `        <li><a href="${escape(org.page)}">${escape(org.name)}</a>, the ${escape(org.kind)}</li>`).join("\n");
+const orgList = orgs.map((org) => `        <li class="board-row" style="--roundel: ${escape(org.color)}">
+          <span class="roundel" aria-hidden="true">${escape(org.name[0])}</span>
+          <a class="board-name" href="${escape(org.page)}">${escape(org.name)}</a>
+          <span class="board-kind">The ${escape(org.kind)}</span>
+          <span class="board-service">${escape(org.service.charAt(0).toUpperCase() + org.service.slice(1))}</span>
+          <span id="status-${escape(org.network)}" class="board-status" data-status="not_asked">Not asked yet</span>
+        </li>`).join("\n");
 const page = readFileSync(join(OUT, "index.html"), "utf8")
-  .replace(/<!-- orgs:start -->[\s\S]*?<!-- orgs:end -->/, `<!-- orgs:start -->\n      <ul id="organisations">\n${orgList}\n      </ul>\n      <!-- orgs:end -->`);
+  .replace(/<!-- orgs:start -->[\s\S]*?<!-- orgs:end -->/, `<!-- orgs:start -->\n      <ul id="organisations" class="board card">\n${orgList}\n      </ul>\n      <!-- orgs:end -->`);
 writeFileSync(join(OUT, "index.html"), page);
 writeFileSync(join(OUT, "agent-manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 writeFileSync(join(OUT, "links.json"), `${JSON.stringify({ version: 1, networks: { [NETWORK]: {} } }, null, 2)}\n`);
@@ -196,6 +203,7 @@ rmSync(join(OUT, "engine"), { recursive: true, force: true });
 for (const file of ["deadlock.js", "fixes.js", "requirements.js"]) {
   cpSync(join(ROOT, "engine", file), join(OUT, "engine", file));
 }
+cpSync(join(ROOT, "design", "wayfinding.css"), join(OUT, "base.css"));
 rmSync(join(OUT, "runtime"), { recursive: true, force: true });
 cpSync(join(KIT, "runtime"), join(OUT, "runtime"), { recursive: true });
 for (const helper of ["scripted_model.mjs", "stub_document.mjs", "stub_element.mjs", "stub_option.mjs", "stub_dialog.mjs"]) {

@@ -5,6 +5,7 @@ export const ORGANISATIONS = Object.freeze([
     "id": "ashgrove_university",
     "name": "Ashgrove University",
     "kind": "university",
+    "color": "#5b2a86",
     "service": "an enrolment letter for students who accepted a place",
     "gives": [
       "enrolment_letter"
@@ -16,10 +17,10 @@ export const ORGANISATIONS = Object.freeze([
     "id": "bramble_mobile",
     "name": "Bramble Mobile",
     "kind": "phone company",
+    "color": "#1f6b3a",
     "service": "a monthly phone plan",
     "gives": [
-      "phone_plan",
-      "phone_bill"
+      "phone_plan"
     ],
     "page": "http://127.0.0.1:8083/",
     "network": "http://127.0.0.1:8083/bramble_mobile"
@@ -28,6 +29,7 @@ export const ORGANISATIONS = Object.freeze([
     "id": "larkspur_bank",
     "name": "Larkspur Bank",
     "kind": "bank",
+    "color": "#1d4e89",
     "service": "a local bank account",
     "gives": [
       "bank_account"
@@ -39,6 +41,7 @@ export const ORGANISATIONS = Object.freeze([
     "id": "tidewell_lettings",
     "name": "Tidewell Lettings",
     "kind": "landlord",
+    "color": "#7a3b12",
     "service": "a lease on a flat or room",
     "gives": [
       "lease",

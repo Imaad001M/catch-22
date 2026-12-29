@@ -6,16 +6,28 @@
   "tagline": "Admissions and student records.",
   "port": 8084,
   "color": "#5b2a86",
-  "service_id": "enrol",
-  "service_name": "Get an enrolment letter",
   "service": "an enrolment letter for students who accepted a place",
-  "gives": [
-    { "id": "enrolment_letter", "label": "Enrolment letter" }
+  "services": [
+    {
+      "id": "enrol",
+      "name": "Enrol as a student",
+      "needs": [
+        "passport",
+        "offer_letter"
+      ],
+      "gives": [
+        "enrolment_letter"
+      ]
+    }
   ],
-  "needs": [
-    { "id": "passport", "label": "Passport" },
-    { "id": "offer_letter", "label": "Offer letter for a place at Ashgrove University" }
-  ],
-  "exceptions": [],
+  "labels": {
+    "needs": {
+      "passport": "Passport",
+      "offer_letter": "Offer letter for a place at Ashgrove University"
+    },
+    "gives": {
+      "enrolment_letter": "Enrolment letter"
+    }
+  },
   "not_supported": "applications and admissions decisions, courses, fees, housing, visas"
 }

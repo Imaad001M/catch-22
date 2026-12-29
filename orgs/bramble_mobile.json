@@ -6,17 +6,28 @@
   "tagline": "Monthly phone plans with a local number.",
   "port": 8083,
   "color": "#1f6b3a",
-  "service_id": "start_plan",
-  "service_name": "Start a phone plan",
   "service": "a monthly phone plan",
-  "gives": [
-    { "id": "phone_plan", "label": "Monthly phone plan" },
-    { "id": "phone_bill", "label": "Monthly phone bill" }
+  "services": [
+    {
+      "id": "start_plan",
+      "name": "Start a phone plan",
+      "needs": [
+        "bank_account",
+        "proof_of_address"
+      ],
+      "gives": [
+        "phone_plan"
+      ]
+    }
   ],
-  "needs": [
-    { "id": "bank_account", "label": "Local bank account, for monthly payments" },
-    { "id": "proof_of_address", "label": "Proof of a local address, such as a lease" }
-  ],
-  "exceptions": [],
+  "labels": {
+    "needs": {
+      "bank_account": "Local bank account, for monthly payments",
+      "proof_of_address": "Proof of a local address, such as a lease"
+    },
+    "gives": {
+      "phone_plan": "Monthly phone plan"
+    }
+  },
   "not_supported": "plan prices, handsets, coverage, prepaid SIM cards, signing up online"
 }

@@ -45,7 +45,7 @@ Rules:
 ## Shared document ids
 
 `passport`, `offer_letter`, `enrolment_letter`, `bank_account`, `proof_of_address`, `lease`,
-`phone_plan`, `phone_bill`
+`phone_plan`
 
 All sites must use the same ids. The engine reports a document that no site gives as `missing`.
 

@@ -6,12 +6,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { checkRequirements } from "../../../engine/requirements.js";
 import { ActionRegistry } from "../runtime/actions.js";
 import { AgentNetwork, validateNetwork } from "../runtime/kernel.js";
 import { runAgent } from "../runtime/runner.js";
 import { TraceBus } from "../runtime/trace.js";
 import { StubDocument } from "./stub_document.mjs";
+import { checkRequirements } from "../../../engine/requirements.js";
 import { ScriptedModel } from "./scripted_model.mjs";
 
 const NETWORK_NAME = "bramble_mobile";
@@ -19,18 +19,18 @@ const READ_ACTION = "get_requirements";
 const BASE = "http://127.0.0.1:8083";
 // Most characters one model call may send: the system prompt and every tool definition.
 const CALL_BUDGET = 16000;
-// Every document name a site may use. The deadlock engine matches on these ids.
+// The shared document ids in docs/requirement-format.md. The deadlock engine matches on these.
 const KNOWN_DOCUMENTS = new Set([
   "passport", "offer_letter", "enrolment_letter", "bank_account",
-  "proof_of_address", "lease", "phone_plan", "phone_bill",
+  "proof_of_address", "lease", "phone_plan",
 ]);
 
-const ORG = JSON.parse(await readFile(new URL(`../../../orgs/${NETWORK_NAME}.json`, import.meta.url), "utf8"));
 const PAGE_HTML = await readFile(new URL("../index.html", import.meta.url), "utf8");
 globalThis.document = StubDocument.fromHtml(PAGE_HTML, `${BASE}/`);
 const { registerActions } = await import("../site-actions.js");
 const { AssistantMount } = await import("../site.js");
 const { REQUIREMENTS } = await import("../js/requirements.js");
+const ORG = JSON.parse(await readFile(new URL("../../../orgs/bramble_mobile.json", import.meta.url), "utf8"));
 
 /**
  * Integration checks for one organisation site.
@@ -89,30 +89,28 @@ class OrgSiteTest {
   }
 
   /**
-   * The rules are in the requirement format and use only known document ids.
+   * The rules pass the deadlock engine's own checker and use only the shared document ids.
    */
   static async testRequirementsUseKnownDocuments() {
-    checkRequirements(REQUIREMENTS);
-    const needed = [];
-    const given = [];
+    assert.doesNotThrow(() => checkRequirements(structuredClone(REQUIREMENTS)));
+    assert.equal(REQUIREMENTS.organisation, NETWORK_NAME);
     for (const service of REQUIREMENTS.services) {
-      needed.push(...service.needs);
-      given.push(...service.gives);
-      const accepted = (service.exceptions ?? []).map((exception) => exception.accepts);
-      for (const id of [...service.needs, ...service.gives, ...accepted]) {
+      const ids = [...service.needs, ...service.gives, ...(service.exceptions ?? []).map((item) => item.accepts)];
+      for (const id of ids) {
         assert.ok(KNOWN_DOCUMENTS.has(id), `Unknown document id "${id}".`);
       }
     }
-    assert.deepEqual(needed.filter((id) => given.includes(id)), [], "A document is both needed and given.");
   }
 
   /**
-   * The page lists the label of every document in the organisation's data.
+   * The page lists exactly the documents the agent reads.
    */
   static async testPageShowsTheSameRules() {
-    for (const item of [...ORG.needs, ...ORG.gives, ...ORG.exceptions]) {
-      assert.ok(PAGE_HTML.includes(item.label.replace(/&/g, "&amp;")), `The page does not show "${item.label}".`);
-    }
+    const shown = (list) => [...new RegExp(`<[^>]+id="${list}"[^>]*>([\\s\\S]*?)</(ul|p)>`).exec(PAGE_HTML)[1].matchAll(/data-document="([a-z_]+)"/g)].map((match) => match[1]);
+    const unique = (ids) => [...new Set(ids)];
+    assert.deepEqual(shown("needs"), unique(REQUIREMENTS.services.flatMap((service) => service.needs)));
+    assert.deepEqual(shown("gives"), unique(REQUIREMENTS.services.flatMap((service) => service.gives)));
+    assert.deepEqual(shown("exceptions"), REQUIREMENTS.services.flatMap((service) => service.exceptions ?? []).map((item) => item.accepts));
     const section = /<section id="assistant"[\s\S]*?<\/section>/.exec(PAGE_HTML);
     assert.ok(section && !section[0].includes("TODO"));
   }
@@ -140,8 +138,8 @@ class OrgSiteTest {
     assert.equal(read.availability, "bridge");
     assert.deepEqual(read.callerOrigins, ["*"]);
     const result = await read.execute({});
-    checkRequirements(result);
     assert.deepEqual(result, REQUIREMENTS);
+    assert.doesNotThrow(() => checkRequirements(result));
   }
 
   /**
@@ -174,6 +172,7 @@ class OrgSiteTest {
     const receipt = model.toolResults(1)[0];
     assert.equal(receipt.status, "succeeded");
     assert.deepEqual(receipt.result, REQUIREMENTS);
+    assert.doesNotThrow(() => checkRequirements(receipt.result));
     assert.match(result.text, /need/);
     const sent = model.calls[0];
     const size = sent.messages[0].content.length + JSON.stringify(sent.tools).length;

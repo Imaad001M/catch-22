@@ -22,7 +22,7 @@ class SiteActions {
   static readRequirementsAction() {
     return {
       name: "get_requirements",
-      description: "Read Tidewell Lettings's published rules: the documents it needs before it gives a lease on a flat or room, the documents it gives, and the documents it accepts instead and for whom. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.",
+      description: "Read Tidewell Lettings's published rules: for each service, the documents it needs, the documents it gives, and the documents it accepts instead and on what condition. Changes nothing. Call it before answering any question about documents or requirements, in each turn that needs it.",
       effect: "read",
       inputSchema: {
         type: "object",

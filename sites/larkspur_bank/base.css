@@ -1,0 +1,161 @@
+/* Wayfinding: the shared design of the Catch-22 sites.
+   Catch-22 is drawn as a transit map out of a paperwork maze. Each organisation is a
+   station with its own line colour, and every document is a stop on a line (the station
+   dot is the one signature detail). Each site sets --line to its own colour.
+   Copied into every site as base.css by scripts/make_org_sites.mjs and
+   scripts/make_hub_site.mjs. Edit this file, not the copies. */
+
+:root {
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* One ink-tinted neutral ramp. */
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --raised: #eceff4;
+  --hair: rgba(17, 24, 39, 0.08);
+  --hair-strong: rgba(17, 24, 39, 0.14);
+  --text: #111827;
+  --text-2: #4b5565;
+  --text-3: #5f687a;
+
+  /* The site's own line colour. White text on it reaches 4.5:1. */
+  --line: #c8102e;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-control: 8px;
+  --radius-card: 16px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font: 400 16px/1.55 var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-weight: 500; margin: 0; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--hair-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+/* Demo notice: quiet, one line. */
+.demo-banner {
+  margin: 0;
+  padding: 8px 32px;
+  background: var(--raised);
+  color: var(--text-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Navigation: mark and name, a few links, one button. */
+.nav { border-bottom: 1px solid var(--hair); background: var(--card); }
+.nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 17px; font-weight: 500; }
+.brand svg { flex: none; }
+.nav-links { display: flex; gap: 20px; margin-left: auto; font-size: 14px; color: var(--text-2); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--text); }
+
+/* Buttons. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font: 500 15px/1 var(--font);
+  text-decoration: none;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease), transform 120ms var(--ease);
+}
+.button:active { transform: scale(0.98); }
+.button-primary { background: var(--line); color: #fff; }
+.button-primary:hover { background: color-mix(in srgb, var(--line) 88%, #000); }
+.button-secondary { background: var(--card); color: var(--text); border-color: var(--hair-strong); }
+.button-secondary:hover { background: var(--raised); }
+.button-small { height: 36px; padding: 0 16px; font-size: 14px; }
+
+/* Roundel: an organisation's flat mark, a letter in its line colour. */
+.roundel {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--roundel, var(--line));
+  color: #fff;
+  font: 500 14px/1 var(--font);
+}
+
+/* Sections. */
+.section { padding-top: 64px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-head h2 { font-size: 24px; line-height: 1.2; }
+.section-head p { color: var(--text-2); font-size: 15px; max-width: 36rem; }
+.card { background: var(--card); border: 1px solid var(--hair); border-radius: var(--radius-card); }
+.meta { font: 400 12px/16px var(--mono); color: var(--text-3); }
+
+/* The signature: a document as a stop on a line. */
+.stops { list-style: none; margin: 0; padding: 0; }
+.stop { position: relative; padding-left: 28px; }
+.stop::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 3px solid var(--stop, var(--line));
+  box-sizing: border-box;
+}
+
+/* Footer. */
+.site-footer { margin-top: 96px; border-top: 1px solid var(--hair); }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 40px; font-size: 13px; color: var(--text-3); }
+
+/* The assistant, in the same system. The runtime draws the chat; these set its palette. */
+.assistant-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 20px; }
+.assistant-intro h2 { font-size: 24px; line-height: 1.2; margin-bottom: 8px; }
+.assistant-intro p { color: var(--text-2); }
+.assistant-note { font-size: 13px; color: var(--text-3); }
+#assistant-status { font-size: 14px; color: var(--text-2); margin-bottom: 12px; }
+#agent-app {
+  --ns-font: var(--font);
+  --ns-bg: #ffffff;
+  --ns-fg: #111827;
+  --ns-primary: var(--line);
+  --ns-accent: var(--line);
+  --ns-border: #dfe3ea;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f0f2f6;
+  --ns-muted: #5f687a;
+}
+#agent-app [data-ns-slot="chat"] > *,
+#agent-app [data-ns-slot="agents"] > *,
+#agent-app [data-ns-slot="settings"] > * { border-radius: 12px; }
+#agent-app .ns-agents h3,
+#agent-app .ns-graph h3,
+#agent-app .ns-log h3,
+#agent-app .ns-modal-card h5 { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .nav-links { display: none; }
+  .nav .wrap { justify-content: space-between; }
+  .section { padding-top: 48px; }
+  .section-head { flex-direction: column; gap: 4px; }
+  .assistant-intro { grid-template-columns: 1fr; gap: 8px; }
+  .site-footer .wrap { flex-direction: column; }
+}

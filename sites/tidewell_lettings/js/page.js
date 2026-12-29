@@ -8,7 +8,8 @@ import { REQUIREMENTS } from "./requirements.js";
 export class App {
   static page = {
     /**
-     * Return the published rules.
+     * Return the published rules, exactly in the team's requirement format, so the
+     * deadlock engine can check and read them without changes.
      *
      * :return: A fresh copy of the rules.
      */

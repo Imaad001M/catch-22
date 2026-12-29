@@ -6,23 +6,38 @@
   "tagline": "Everyday accounts for people who have just arrived.",
   "port": 8081,
   "color": "#1d4e89",
-  "service_id": "open_account",
-  "service_name": "Open a bank account",
   "service": "a local bank account",
-  "gives": [
-    { "id": "bank_account", "label": "Local bank account" }
-  ],
-  "needs": [
-    { "id": "passport", "label": "Passport" },
-    { "id": "proof_of_address", "label": "Proof of a local address, such as a lease" }
-  ],
-  "exceptions": [
+  "services": [
     {
-      "replaces": "proof_of_address",
-      "accepts": "enrolment_letter",
-      "condition": "New students only",
-      "label": "New students may bring a university enrolment letter instead of proof of address."
+      "id": "open_account",
+      "name": "Open a bank account",
+      "needs": [
+        "passport",
+        "proof_of_address"
+      ],
+      "gives": [
+        "bank_account"
+      ],
+      "exceptions": [
+        {
+          "replaces": "proof_of_address",
+          "accepts": "enrolment_letter",
+          "condition": "New students only"
+        }
+      ]
     }
   ],
+  "labels": {
+    "needs": {
+      "passport": "Passport",
+      "proof_of_address": "Proof of a local address, such as a lease or a utility bill"
+    },
+    "gives": {
+      "bank_account": "Local bank account"
+    },
+    "accepts": {
+      "enrolment_letter": "University enrolment letter"
+    }
+  },
   "not_supported": "opening an account online, loans, credit cards, transfers, checking a balance"
 }
