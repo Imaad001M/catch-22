@@ -2,7 +2,7 @@
    scripts/make_hub_site.mjs); this file sets the red line and the page's layout. */
 @import url("base.css");
 
-:root { --line: #c8102e; }
+:root { --line: #c8102e; --loop-ink: #a50e26; }
 
 /* Hero: the headline and the route map side by side. */
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-top: 80px; }
@@ -11,36 +11,53 @@
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 /* The map: the one rich moment on the page. */
-.map { margin: 0; padding: 24px 24px 20px; }
+.map { min-width: 0; margin: 0; padding: 20px 24px 20px; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 12px 32px rgba(17, 24, 39, 0.06); }
+.map-head { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--text-2); }
+.map-scroll { overflow-x: auto; padding: 8px 0; }
 .map svg { display: block; width: 100%; height: auto; }
-/* On a phone the map keeps a readable size and scrolls sideways, like a printed line map. */
-.map-scroll { overflow-x: auto; }
 .map-station text { font: 500 15px var(--font); fill: var(--text); }
-.map-doc text, .map-doc { font: 400 12px var(--mono); fill: var(--text-3); }
-.map-doc .map-doc-loop { fill: #a50e26; }
-.map-loop { font: 500 15px var(--font); fill: #a50e26; }
-.map figcaption { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--text-2); }
+.map-doc text { font: 400 12px var(--mono); fill: var(--text-3); }
+.map-doc .map-doc-loop { fill: var(--loop-ink); }
+.map-doc-inner text { fill: #8a4b56; }
+.map-loop { font: 500 15px var(--font); fill: var(--loop-ink); }
+.map-key { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 12px; border-top: 1px solid var(--hair); font-size: 13px; color: var(--text-2); }
 .key { display: inline-flex; align-items: center; gap: 8px; }
 .key::before { content: ""; width: 20px; height: 6px; border-radius: 3px; background: var(--text); flex: none; }
 .key-loop::before { background: var(--line); }
 
-/* Your situation: a journey from what you have to what you want. */
-.journey { display: grid; grid-template-columns: auto minmax(64px, 320px) auto; justify-content: start; gap: 32px; align-items: center; padding: 28px 32px; }
-.journey .stop { --stop: var(--text); }
-.journey .meta { margin-bottom: 12px; }
-.journey-stops { display: grid; gap: 8px; font-size: 17px; }
-.journey-line { height: 6px; border-radius: 3px; background: var(--text); }
-.stop-goal { --stop: var(--text); }
-.stop-goal::before { background: var(--text); }
+/* How it works: three steps in a row. */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.step { padding: 24px; }
+.step-number { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--text); font: 500 13px/1 var(--mono); margin-bottom: 16px; }
+.step h3 { font-size: 17px; line-height: 24px; margin-bottom: 6px; }
+.step p { font-size: 15px; line-height: 22px; color: var(--text-2); }
 
-/* Organisations: a station board, one row per stop. */
-.board { list-style: none; margin: 0; padding: 4px 0; }
-.board-row { display: grid; grid-template-columns: 28px minmax(160px, 1.2fr) minmax(120px, 1fr) minmax(0, 1.6fr); gap: 16px; align-items: center; padding: 16px 24px; }
+/* Your situation: what you have, the unknown route, what you want. */
+.journey { display: grid; grid-template-columns: auto minmax(160px, 1fr) auto; gap: 24px; align-items: end; padding: 24px 28px; }
+.journey .meta { margin-bottom: 10px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 12px; border-radius: 18px; background: var(--raised); font-size: 15px; }
+.chip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--text); background: var(--card); }
+.chip-goal { background: var(--text); color: #fff; }
+.chip-goal::before { border-color: #fff; background: var(--text); }
+.journey-gap { display: flex; align-items: center; gap: 12px; height: 36px; }
+.journey-dash { flex: 1; min-width: 16px; border-top: 3px dashed var(--hair-strong); }
+.journey-ask { font: 400 12px/16px var(--mono); color: var(--loop-ink); white-space: nowrap; text-decoration: none; }
+.journey-ask:hover { text-decoration: underline; }
+
+/* Organisations: a station board, one row per stop. The whole row opens the site. */
+.board { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+.board-row { position: relative; display: grid; grid-template-columns: 32px minmax(180px, 1fr) minmax(0, 1.4fr) auto; gap: 20px; align-items: center; padding: 18px 24px; transition: background-color 160ms var(--ease); }
+.board-row:hover { background: #f8f9fb; }
 .board-row + .board-row { border-top: 1px solid var(--hair); }
+.board-row .roundel { width: 32px; height: 32px; font-size: 15px; }
+.board-who { display: grid; gap: 2px; }
 .board-name { font-size: 17px; font-weight: 500; text-decoration: none; }
-.board-name:hover { text-decoration: underline; text-decoration-color: currentColor; }
+.board-name::after { content: ""; position: absolute; inset: 0; }
 .board-kind { font-size: 14px; color: var(--text-2); }
-.board-service { font: 400 12px/16px var(--mono); color: var(--text-3); text-align: right; }
+.board-gives { display: grid; gap: 2px; font-size: 15px; }
+.board-open { font-size: 13px; color: var(--text-3); white-space: nowrap; transition: color 160ms var(--ease); }
+.board-row:hover .board-open { color: var(--text); }
 
 /* Saved routes: each route as a line of stops. */
 .routes { padding: 24px 28px; }
@@ -54,13 +71,18 @@
 
 body > dialog h2 { font-family: var(--font); font-weight: 500; }
 
-@media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 48px; }
-  .hero h1 { font-size: 40px; max-width: 14ch; }
-  .journey { grid-template-columns: 1fr; gap: 16px; }
-  .journey-line { width: 6px; height: 32px; margin-left: 4px; }
-  .board-row { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 16px; }
-  .board-kind, .board-service { grid-column: 2; text-align: left; }
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 56px; }
+  .hero h1 { font-size: 44px; max-width: 16ch; }
+}
+@media (max-width: 760px) {
+  .hero h1 { font-size: 38px; }
+  .steps { grid-template-columns: 1fr; }
+  .journey { grid-template-columns: 1fr; align-items: start; gap: 16px; }
+  .journey-gap { height: auto; }
+  .board-row { grid-template-columns: 32px minmax(0, 1fr); gap: 8px 16px; }
+  .board-gives { grid-column: 2; }
+  .board-open { display: none; }
 }
 @media (max-width: 600px) {
   .map svg { width: 560px; max-width: none; }

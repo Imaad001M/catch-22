@@ -147,9 +147,15 @@ writeFileSync(join(OUT, `${NETWORK}.hocon`), hocon);
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const orgList = orgs.map((org) => `        <li class="board-row" style="--roundel: ${escape(org.color)}">
           <span class="roundel" aria-hidden="true">${escape(org.name[0])}</span>
-          <a class="board-name" href="${escape(org.page)}">${escape(org.name)}</a>
-          <span class="board-kind">The ${escape(org.kind)}</span>
-          <span class="board-service">${escape(org.service.charAt(0).toUpperCase() + org.service.slice(1))}</span>
+          <div class="board-who">
+            <a class="board-name" href="${escape(org.page)}">${escape(org.name)}</a>
+            <span class="board-kind">The ${escape(org.kind)}</span>
+          </div>
+          <div class="board-gives">
+            <span class="meta">Gives</span>
+            <span>${escape(org.service.charAt(0).toUpperCase() + org.service.slice(1))}</span>
+          </div>
+          <span class="board-open" aria-hidden="true">Visit site ↗</span>
         </li>`).join("\n");
 const page = readFileSync(join(OUT, "index.html"), "utf8")
   .replace(/<!-- orgs:start -->[\s\S]*?<!-- orgs:end -->/, `<!-- orgs:start -->\n      <ul id="organisations" class="board card">\n${orgList}\n      </ul>\n      <!-- orgs:end -->`);

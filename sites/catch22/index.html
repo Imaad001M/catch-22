@@ -17,6 +17,7 @@
         Catch-22
       </a>
       <nav class="nav-links" aria-label="Sections">
+        <a href="#how">How it works</a>
         <a href="#orgs">Organisations</a>
         <a href="#routes">Saved routes</a>
       </nav>
@@ -27,71 +28,105 @@
     <section class="hero wrap">
       <div class="hero-text">
         <h1>Find the way out of a paperwork loop</h1>
-        <p class="lead">To open a bank account you need an address. To get an address you need a bank account. Catch-22 asks each organisation what it needs, so you can see the trap and the way out.</p>
+        <p class="lead">Banks want an address. Landlords want a bank account. Catch-22 asks each organisation's own assistant what it needs and gives, finds where their rules loop, and shows you the order that gets you out.</p>
         <div class="actions">
           <a class="button button-primary" href="#assistant">Ask Catch-22</a>
           <a class="button button-secondary" href="#orgs">See the organisations</a>
         </div>
       </div>
       <figure class="map card">
+        <figcaption class="map-head">
+          <span class="meta">Example</span>
+          <span>A new arrival wants a phone plan</span>
+        </figcaption>
         <div class="map-scroll">
-        <svg viewBox="0 0 640 400" role="img" aria-labelledby="map-title">
+        <svg viewBox="0 36 640 372" role="img" aria-labelledby="map-title">
           <title id="map-title">The demo trap: Larkspur Bank needs proof of address, which Tidewell Lettings gives only to people with a bank account. The way out starts at Ashgrove University, whose enrolment letter the bank accepts for new students, then runs through the bank, the landlord and Bramble Mobile to a phone plan.</title>
-          <circle cx="360" cy="170" r="84" fill="none" stroke="#c8102e" stroke-width="8"/>
-          <path d="M24 330H196Q276 330 276 250V170A84 84 0 0 1 444 170V250Q444 330 524 330H616" fill="none" stroke="#111827" stroke-width="8" stroke-linejoin="round"/>
-          <path d="M24 316v28M616 316v28" stroke="#111827" stroke-width="8" stroke-linecap="round"/>
-          <g fill="#fff" stroke-width="5">
-            <circle cx="196" cy="330" r="9" stroke="#5b2a86"/>
-            <circle cx="276" cy="170" r="11" stroke="#1d4e89"/>
-            <circle cx="444" cy="170" r="11" stroke="#7a3b12"/>
-            <circle cx="524" cy="330" r="9" stroke="#1f6b3a"/>
+          <circle cx="360" cy="170" r="84" fill="#fdf2f4" stroke="#c8102e" stroke-width="7"/>
+          <path d="M24 330H180Q264 330 264 246V170A96 96 0 0 1 456 170V246Q456 330 540 330H608" fill="none" stroke="#111827" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M24 318v24" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="612" cy="330" r="11" fill="#111827"/>
+          <circle cx="612" cy="330" r="4" fill="#fff"/>
+          <g fill="#fff" stroke-width="3.5">
+            <rect x="255" y="160" width="30" height="20" rx="10" stroke="#1d4e89"/>
+            <rect x="435" y="160" width="30" height="20" rx="10" stroke="#7a3b12"/>
+            <circle cx="180" cy="330" r="8" stroke="#5b2a86" stroke-width="4.5"/>
+            <circle cx="540" cy="330" r="8" stroke="#1f6b3a" stroke-width="4.5"/>
           </g>
           <g class="map-station">
-            <text x="24" y="374">You</text>
-            <text x="196" y="374" text-anchor="middle">Ashgrove University</text>
-            <text x="256" y="175" text-anchor="end">Larkspur Bank</text>
-            <text x="464" y="175">Tidewell Lettings</text>
-            <text x="524" y="374" text-anchor="middle">Bramble Mobile</text>
-            <text x="616" y="298" text-anchor="end">Phone plan</text>
+            <text x="24" y="372">You</text>
+            <text x="180" y="372" text-anchor="middle">Ashgrove University</text>
+            <text x="244" y="175" text-anchor="end">Larkspur Bank</text>
+            <text x="476" y="175">Tidewell Lettings</text>
+            <text x="540" y="372" text-anchor="middle">Bramble Mobile</text>
+            <text x="612" y="304" text-anchor="end">Phone plan</text>
           </g>
           <g class="map-doc">
-            <text x="110" y="312" text-anchor="middle">passport, offer letter</text>
-            <text x="240" y="276" text-anchor="end">enrolment letter</text>
-            <text x="360" y="68" text-anchor="middle">bank account →</text>
+            <text x="24" y="390">passport, offer letter</text>
+            <text x="252" y="268" text-anchor="end">enrolment letter</text>
+            <text x="360" y="60" text-anchor="middle">bank account →</text>
             <text x="360" y="282" text-anchor="middle" class="map-doc-loop">← proof of address</text>
           </g>
-          <text x="360" y="166" text-anchor="middle" class="map-loop">The loop</text>
-          <g class="map-doc" text-anchor="middle">
-            <text x="360" y="186">each office needs</text>
-            <text x="360" y="200">the other's paper</text>
+          <text x="360" y="164" text-anchor="middle" class="map-loop">The loop</text>
+          <g class="map-doc map-doc-inner" text-anchor="middle">
+            <text x="360" y="184">each office needs</text>
+            <text x="360" y="199">the other's paper</text>
           </g>
         </svg>
         </div>
-        <figcaption>
+        <div class="map-key">
           <span class="key key-loop">The loop: each needs a document only the other gives</span>
           <span class="key key-route">The way out: the bank takes an enrolment letter from new students</span>
-        </figcaption>
+        </div>
       </figure>
+    </section>
+
+    <section id="how" class="section wrap" aria-labelledby="how-heading">
+      <div class="section-head">
+        <h2 id="how-heading">How it works</h2>
+        <p>Every organisation here runs its own website with its own assistant. Catch-22 is the one that talks to all of them for you.</p>
+      </div>
+      <ol class="steps">
+        <li class="step card">
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Say what you want</h3>
+          <p>Tell Catch-22 the document you need and the ones you already have.</p>
+        </li>
+        <li class="step card">
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>It asks each organisation</h3>
+          <p>Catch-22 asks each site's assistant what it needs and gives. You approve every request before it is sent.</p>
+        </li>
+        <li class="step card">
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>See the loop and the way out</h3>
+          <p>It shows where the rules depend on each other, which exception breaks the loop, and the order to go in.</p>
+        </li>
+      </ol>
     </section>
 
     <section class="section wrap" aria-labelledby="situation-heading">
       <div class="section-head">
-        <h2 id="situation-heading">Your situation</h2>
+        <h2 id="situation-heading">Your situation in the demo</h2>
         <p>You have just moved to a new city</p>
       </div>
       <div class="journey card">
-        <div>
+        <div class="journey-end">
           <p class="meta">You have</p>
-          <ul class="stops journey-stops">
-            <li class="stop">Passport</li>
-            <li class="stop">University offer letter</li>
+          <ul class="chips">
+            <li class="chip">Passport</li>
+            <li class="chip">University offer letter</li>
           </ul>
         </div>
-        <div class="journey-line" aria-hidden="true"></div>
-        <div>
+        <div class="journey-gap">
+          <span class="journey-dash" aria-hidden="true"></span>
+          <a class="journey-ask" href="#assistant">Catch-22 finds the route</a>
+          <span class="journey-dash" aria-hidden="true"></span>
+        </div>
+        <div class="journey-end">
           <p class="meta">You want</p>
-          <ul class="stops journey-stops">
-            <li class="stop stop-goal">Phone plan</li>
+          <ul class="chips">
+            <li class="chip chip-goal">Phone plan</li>
           </ul>
         </div>
       </div>
@@ -100,33 +135,57 @@
     <section id="orgs" class="section wrap" aria-labelledby="orgs-heading">
       <div class="section-head">
         <h2 id="orgs-heading">Organisations Catch-22 can ask</h2>
-        <p>Each one runs its own website and assistant. They are fictional, for this demo. Catch-22 asks one only after you agree.</p>
+        <p>Four fictional organisations for the demo. Each publishes its own rules on its own site, and Catch-22 asks one only after you agree.</p>
       </div>
       <!-- orgs:start -->
       <ul id="organisations" class="board card">
         <li class="board-row" style="--roundel: #5b2a86">
           <span class="roundel" aria-hidden="true">A</span>
-          <a class="board-name" href="http://127.0.0.1:8084/">Ashgrove University</a>
-          <span class="board-kind">The university</span>
-          <span class="board-service">An enrolment letter for students who accepted a place</span>
+          <div class="board-who">
+            <a class="board-name" href="http://127.0.0.1:8084/">Ashgrove University</a>
+            <span class="board-kind">The university</span>
+          </div>
+          <div class="board-gives">
+            <span class="meta">Gives</span>
+            <span>An enrolment letter for students who accepted a place</span>
+          </div>
+          <span class="board-open" aria-hidden="true">Visit site ↗</span>
         </li>
         <li class="board-row" style="--roundel: #1f6b3a">
           <span class="roundel" aria-hidden="true">B</span>
-          <a class="board-name" href="http://127.0.0.1:8083/">Bramble Mobile</a>
-          <span class="board-kind">The phone company</span>
-          <span class="board-service">A monthly phone plan</span>
+          <div class="board-who">
+            <a class="board-name" href="http://127.0.0.1:8083/">Bramble Mobile</a>
+            <span class="board-kind">The phone company</span>
+          </div>
+          <div class="board-gives">
+            <span class="meta">Gives</span>
+            <span>A monthly phone plan</span>
+          </div>
+          <span class="board-open" aria-hidden="true">Visit site ↗</span>
         </li>
         <li class="board-row" style="--roundel: #1d4e89">
           <span class="roundel" aria-hidden="true">L</span>
-          <a class="board-name" href="http://127.0.0.1:8081/">Larkspur Bank</a>
-          <span class="board-kind">The bank</span>
-          <span class="board-service">A local bank account</span>
+          <div class="board-who">
+            <a class="board-name" href="http://127.0.0.1:8081/">Larkspur Bank</a>
+            <span class="board-kind">The bank</span>
+          </div>
+          <div class="board-gives">
+            <span class="meta">Gives</span>
+            <span>A local bank account</span>
+          </div>
+          <span class="board-open" aria-hidden="true">Visit site ↗</span>
         </li>
         <li class="board-row" style="--roundel: #7a3b12">
           <span class="roundel" aria-hidden="true">T</span>
-          <a class="board-name" href="http://127.0.0.1:8082/">Tidewell Lettings</a>
-          <span class="board-kind">The landlord</span>
-          <span class="board-service">A lease on a flat or room</span>
+          <div class="board-who">
+            <a class="board-name" href="http://127.0.0.1:8082/">Tidewell Lettings</a>
+            <span class="board-kind">The landlord</span>
+          </div>
+          <div class="board-gives">
+            <span class="meta">Gives</span>
+            <span>A lease on a flat or room</span>
+          </div>
+          <span class="board-open" aria-hidden="true">Visit site ↗</span>
         </li>
       </ul>
       <!-- orgs:end -->
